@@ -1,0 +1,3 @@
+# Header for new C# files (Visual Studio and dotnet format add it; IDE0073 checks it).
+[*.cs]
+file_header_template = Copyright (c) 2026 Kirill Prokopenko (websocketlite@outlook.com).\nSample code under the MIT License: use, copy and change it freely, in any project.\nThe WebSocketLite packages it uses have their own license. See LICENSE.txt.
