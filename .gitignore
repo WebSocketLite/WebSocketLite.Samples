@@ -364,9 +364,6 @@ FodyWeavers.xsd
 # Local Claude Code settings: never commit (*.pfx is already ignored above)
 .claude/settings.local.json
 
-# Local package switch (Directory.Build.props): the settings file and the packages restored for it
-local.props
-.packages-local/
 
 # Data the TradingDesk nodes write when they run
 TradingDesk/WebSocketLite.Examples.TradingDesk.Orders/storage/

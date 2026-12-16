@@ -4,8 +4,6 @@ Runnable samples for [WebSocketLite](https://github.com/WebSocketLite/WebSocketL
 
 Each folder holds the projects of one sample (all of them are in `WebSocketLite.Samples.sln`). They use the WebSocketLite packages from NuGet.org, at the version set once in `Directory.Build.props` (`WebSocketLiteVersion`), so you need only the .NET 10 SDK. Run each project from its own folder with `dotnet run`, servers first. The first build after cloning (or after you change a contract) can fail once with WSL001 "Build again": the generator has written the `.g.cs` file next to the contract, and the second build uses it.
 
-To build against packages that are not on NuGet.org yet (your own builds of a newer version), set `WslLocalPackages` to the folder that holds the `.nupkg` files: `dotnet build -p:WslLocalPackages=C:\path\to\packages`, or put it in a `local.props` next to `Directory.Build.props` (git-ignored; `Directory.Build.props` shows the file). Those builds restore into `.packages-local` here, never into the machine-wide package cache.
-
 | Folder | Shows | Projects |
 |---|---|---|
 | [GettingStarted](GettingStarted) | The smallest thing to run: one service `IDemoService` (Authenticate, SendMessage with the server's Message to every client, GetUpperLowerCase, GetPrice, Sum and a Blob Upload), a console server, a console client and a Blazor client | `WebSocketLite.Examples.GettingStarted.Shared`, `.Server`, `.Client`, `.Blazor` |
