@@ -6,11 +6,11 @@
 
   <ItemGroup>
     <!-- The generator writes IDesk.g.cs, IFloor.g.cs, ... next to each interface (the first build after a change fails once with WSL001: build again). -->
-    <PackageReference Include="WebSocketLite.CodeGen" Version="$(WebSocketLiteVersion)" PrivateAssets="all" />
-    <PackageReference Include="WebSocketLite" Version="$(WebSocketLiteVersion)" />
-    <PackageReference Include="WebSocketLite.MemoryPack" Version="$(WebSocketLiteVersion)" />
+    <PackageReference Include="WebSocketLite.CodeGen" Version="21.2.1" PrivateAssets="all" />
+    <PackageReference Include="WebSocketLite" Version="21.2.1" />
+    <PackageReference Include="WebSocketLite.MemoryPack" Version="21.2.1" />
     <!-- zstd (managed, so it also runs in the browser, which has no Brotli) for the RequireCompression methods, on every node. -->
-    <PackageReference Include="WebSocketLite.Zstd" Version="$(WebSocketLiteVersion)" />
+    <PackageReference Include="WebSocketLite.Zstd" Version="21.2.1" />
   </ItemGroup>
 
 </Project>

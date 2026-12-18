@@ -14,7 +14,7 @@
   <ItemGroup>
     <ProjectReference Include="..\WebSocketLite.Examples.GettingStarted.Shared\WebSocketLite.Examples.GettingStarted.Shared.csproj" />
     <!-- Managed XChaCha20 for the encrypted Authenticate (browsers have no ChaCha20 of their own). -->
-    <PackageReference Include="WebSocketLite.Blazor" Version="$(WebSocketLiteVersion)" />
+    <PackageReference Include="WebSocketLite.Blazor" Version="21.2.1" />
   </ItemGroup>
 
 </Project>
