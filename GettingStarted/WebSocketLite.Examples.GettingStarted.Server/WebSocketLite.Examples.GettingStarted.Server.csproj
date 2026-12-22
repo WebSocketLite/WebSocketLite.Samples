@@ -18,7 +18,7 @@
   <ItemGroup>
     <ProjectReference Include="..\WebSocketLite.Examples.GettingStarted.Shared\WebSocketLite.Examples.GettingStarted.Shared.csproj" />
     <!-- RpcServerHost listens with Kestrel when this package is referenced (else with HttpListener). -->
-    <PackageReference Include="WebSocketLite.Kestrel" Version="21.2.1" />
+    <PackageReference Include="WebSocketLite.Kestrel" Version="22.1.5" />
   </ItemGroup>
 
 </Project>

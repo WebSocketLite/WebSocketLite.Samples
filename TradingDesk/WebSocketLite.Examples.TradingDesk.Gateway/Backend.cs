@@ -4,7 +4,7 @@
 
 using WebSocketLite.Examples.TradingDesk.Shared.Contracts;
 using WebSocketLite.Examples.TradingDesk.Shared.Models;
-using WebSocketLite.Queues;
+using WebSocketLite.DurableQueues;
 using WebSocketLite.Server;
 
 namespace WebSocketLite.Examples.TradingDesk.Gateway
@@ -21,7 +21,7 @@ namespace WebSocketLite.Examples.TradingDesk.Gateway
         /// <summary>One opener at a time.</summary>
         private readonly SemaphoreSlim _gate = new(1, 1);
         /// <summary>The queue, or null until opened.</summary>
-        private RpcQueue<Order>? _orders;
+        private RpcDurableQueue<Order>? _orders;
         /// <summary>The journal channel, or null until opened.</summary>
         private ExecutionsProxy? _executions;
         /// <summary>The accounts channel to the db node, or null until opened.</summary>
@@ -34,7 +34,7 @@ namespace WebSocketLite.Examples.TradingDesk.Gateway
         }
 
         /// <summary>The durable queue "orders" on the orders node.</summary>
-        public async ValueTask<RpcQueue<Order>> OrdersAsync(CancellationToken cancellationToken)
+        public async ValueTask<RpcDurableQueue<Order>> OrdersAsync(CancellationToken cancellationToken)
         {
             if (Volatile.Read(ref _orders) is { } orders)
             {
@@ -97,7 +97,7 @@ namespace WebSocketLite.Examples.TradingDesk.Gateway
         }
 
         /// <summary>Drops the queue after a failure (the next order opens it again).</summary>
-        public async ValueTask ResetOrdersAsync(RpcQueue<Order> failed)
+        public async ValueTask ResetOrdersAsync(RpcDurableQueue<Order> failed)
         {
             if (Interlocked.CompareExchange(ref _orders, null, failed) == failed)
             {

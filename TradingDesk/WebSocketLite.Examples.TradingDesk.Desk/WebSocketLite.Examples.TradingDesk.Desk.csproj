@@ -21,7 +21,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\WebSocketLite.Examples.TradingDesk.Shared\WebSocketLite.Examples.TradingDesk.Shared.csproj" />
-    <PackageReference Include="WebSocketLite" Version="21.2.1" />
+    <PackageReference Include="WebSocketLite" Version="22.1.5" />
   </ItemGroup>
 
 </Project>

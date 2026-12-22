@@ -92,7 +92,7 @@
             "The gateway counts each trader's tabs from Changed to say signed in, back or lost connection; after a gateway restart the apps Join again."),
 
         new("Queues and journal", "Durable queues",
-            "RpcQueue<T> on a server: publisher confirms after the journal is flushed (group fsync), competing consumers with prefetch, acks, retries, delays, TTL and dead letters.",
+            "RpcDurableQueue<T> on a server: publisher confirms after the journal is flushed (group fsync), competing consumers with prefetch, acks, retries, delays, TTL and dead letters.",
             "The orders node declares orders and orders.dead (TradingDesk.json); the gateway publishes PlaceOrder; desk1-3 consume two at a time; dead letters become Rejected reports and notices."),
         new("Queues and journal", "Queues by call sign",
             "RpcMesh.GetQueueAsync<T>(callSign, name) opens a queue over a direct link or a route.",

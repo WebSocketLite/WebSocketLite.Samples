@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 using WebSocketLite.Examples.TradingDesk.Shared.Contracts;
 using WebSocketLite.Examples.TradingDesk.Shared.Infrastructure;
 using WebSocketLite.Examples.TradingDesk.Shared.Models;
-using WebSocketLite.Queues;
+using WebSocketLite.DurableQueues;
 using WebSocketLite.Server;
 using WebSocketLite.Shared;
 
@@ -101,7 +101,7 @@ namespace WebSocketLite.Examples.TradingDesk.Gateway
                 PlacedUtc = DateTime.UtcNow
             };
 
-            RpcQueue<Order> queue = await _backend.OrdersAsync(cancellationToken);
+            RpcDurableQueue<Order> queue = await _backend.OrdersAsync(cancellationToken);
             try
             {
                 // Confirmed once the orders node has it on disk. An order no worker takes within 10 minutes expires and is

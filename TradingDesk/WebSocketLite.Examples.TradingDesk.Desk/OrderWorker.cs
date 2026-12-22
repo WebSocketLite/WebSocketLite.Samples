@@ -6,7 +6,7 @@ using WebSocketLite.Examples.TradingDesk.Shared.Constants;
 using WebSocketLite.Examples.TradingDesk.Shared.Contracts;
 using WebSocketLite.Examples.TradingDesk.Shared.Models;
 using WebSocketLite.Mesh;
-using WebSocketLite.Queues;
+using WebSocketLite.DurableQueues;
 
 namespace WebSocketLite.Examples.TradingDesk.Desk
 {
@@ -52,7 +52,7 @@ namespace WebSocketLite.Examples.TradingDesk.Desk
                     // Both by call sign: a direct link to the orders node (dialed when it isn't a neighbour yet), else the route.
                     executions = await _mesh.GetProxyAsync<ExecutionsProxy>("orders", cancellationToken: cancellationToken);
                     database = await _mesh.GetProxyAsync<TradeStoreProxy>("db", cancellationToken: cancellationToken);
-                    await using RpcQueue<Order> orders = await _mesh.GetQueueAsync<Order>("orders", "orders", cancellationToken: cancellationToken);
+                    await using RpcDurableQueue<Order> orders = await _mesh.GetQueueAsync<Order>("orders", "orders", cancellationToken: cancellationToken);
                     Console.WriteLine($"{me}: taking orders (2 at a time).");
 
                     // Acknowledged when the handler returns; when it throws, the queue retries the order after its RetryDelay
@@ -87,7 +87,7 @@ namespace WebSocketLite.Examples.TradingDesk.Desk
         }
 
         /// <summary>Executes one order: risk check, price, one report per leg, journaled and then stored in the database.</summary>
-        private async ValueTask ExecuteAsync(RpcQueueDelivery<Order> delivery, ExecutionsProxy executions, TradeStoreProxy database, CancellationToken cancellationToken)
+        private async ValueTask ExecuteAsync(RpcDurableQueueDelivery<Order> delivery, ExecutionsProxy executions, TradeStoreProxy database, CancellationToken cancellationToken)
         {
             Order order = delivery.Message;
             string me = _mesh.CallSign;

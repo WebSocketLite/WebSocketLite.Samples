@@ -10,7 +10,7 @@ using WebSocketLite.Examples.TradingDesk.Shared.Constants;
 using WebSocketLite.Examples.TradingDesk.Shared.Infrastructure;
 using WebSocketLite.Examples.TradingDesk.Shared.Models;
 using WebSocketLite.Mesh;
-using WebSocketLite.Queues;
+using WebSocketLite.DurableQueues;
 using WebSocketLite.Shared;
 using WebSocketLite;
 
@@ -42,7 +42,7 @@ ServiceProvider provider = new ServiceCollection()
 
 RpcContracts.Register(provider.GetRpcConfiguration());
 await using RpcMeshAgent agent = await provider.StartRpcMeshAgentAsync("orders");
-RpcQueues queues = agent.Server.Queues;
+RpcDurableQueues queues = agent.Server.Queues;
 agent.Mesh.AgentJoined += a => Console.WriteLine($"joined: {a.CallSign}");
 agent.Mesh.AgentLeft += callSign => Console.WriteLine($"left: {callSign}");
 Console.WriteLine($"orders on port {options.Listen?.Port}: queues {string.Join(", ", queues.Names)}, journal {journal.Path} ({journal.Total} reports).");
@@ -58,11 +58,11 @@ Launched.StopWith(args, stop.Cancel);
 // Dead letters become Rejected reports: an order the workers refused MaxAttempts times, or one that expired in the queue.
 // The queue is read in this process (no link); the report is journaled like a fill, and every tab of the trader gets a
 // notice through the mesh user group.
-RpcQueue<Order> dead = queues.Get<Order>("orders.dead");
+RpcDurableQueue<Order> dead = queues.Get<Order>("orders.dead");
 Task deadLetters = dead.ConsumeAsync((delivery, ct) =>
 {
     Order order = delivery.Message;
-    string why = delivery.DeadLetterReason == RpcQueueDeadLetterReason.Expired
+    string why = delivery.DeadLetterReason == RpcDurableQueueDeadLetterReason.Expired
         ? "expired in the queue before a worker took it"
         : $"refused by the execution workers on every attempt (risk limit {Limits.MaxOrderQuantity:N0})";
     var report = new ExecutionReport
@@ -92,7 +92,7 @@ Task deadLetters = dead.ConsumeAsync((delivery, ct) =>
 string last = string.Empty;
 while (!stop.IsCancellationRequested)
 {
-    RpcQueueInfo info = queues.GetInfo("orders");
+    RpcDurableQueueInfo info = queues.GetInfo("orders");
     string line = $"orders: ready {info.Ready}, unacked {info.Unacked}, delayed {info.Delayed}, consumers {info.Consumers}, "
         + $"published {info.Published}, acked {info.Acked}, dead-lettered {info.DeadLettered} | journal {journal.Total}";
     if (line != last)
