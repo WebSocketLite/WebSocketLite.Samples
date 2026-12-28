@@ -365,6 +365,16 @@ FodyWeavers.xsd
 .claude/settings.local.json
 
 
-# Data the TradingDesk nodes write when they run
-TradingDesk/WebSocketLite.Examples.TradingDesk.Orders/storage/
-TradingDesk/WebSocketLite.Examples.TradingDesk.Db/data/
+# Data the TradingDesk nodes write when they run (those of Java and Python write to Source/out)
+.NET/Source/TradingDesk/WebSocketLite.Examples.TradingDesk.Orders/storage/
+.NET/Source/TradingDesk/WebSocketLite.Examples.TradingDesk.Db/data/
+/TradingDesk/
+/GettingStarted/
+
+# The environment Python/Source/install.py makes
+.venv/
+
+# The packages the samples are built from are part of the repository
+!/.NET/Binaries/**
+!/Java/Binaries/**
+!/Python/Binaries/**

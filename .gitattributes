@@ -61,3 +61,7 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+# What the libraries and the browser page consist of stays byte for byte: the page is checked by hash.
+.NET/Binaries/** -text
+Java/Binaries/** -text
+Python/Binaries/** -text

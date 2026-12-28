@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- dotnet build -p:WriteForeign=true writes the Java and Python sources of the contract (the Java and Python folders have them). -->
+    <WslForeignOutput Condition="'$(WriteForeign)' == 'true'">$(MSBuildProjectDirectory)/obj/foreign</WslForeignOutput>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The generator writes IDemoService.g.cs (proxy, service base, request and response types) next to the interface. -->
+    <PackageReference Include="WebSocketLite.CodeGen" Version="$(WebSocketLiteVersion)" PrivateAssets="all" />
+    <PackageReference Include="WebSocketLite" Version="$(WebSocketLiteVersion)" />
+    <PackageReference Include="WebSocketLite.MemoryPack" Version="$(WebSocketLiteVersion)" />
+    <!-- What Java and Python peers use; .NET ones go on with MemoryPack. -->
+    <PackageReference Include="WebSocketLite.LitePack" Version="$(WebSocketLiteVersion)" />
+  </ItemGroup>
+
+</Project>

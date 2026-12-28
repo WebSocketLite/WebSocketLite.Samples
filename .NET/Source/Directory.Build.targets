@@ -1,0 +1,32 @@
+<Project>
+  <!--
+    The .NET SDK fetches a few packs of its own, each SDK release the version it knows. ../Binaries holds one version of
+    them; these items name it, so every .NET 10 or 11 SDK builds the samples without a connection.
+  -->
+  <PropertyGroup Condition="'$(SamplesOnline)' != 'true'">
+    <SamplesPackVersion>10.0.16</SamplesPackVersion>
+    <SamplesPacks>$(NetCoreTargetingPackRoot)</SamplesPacks>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(SamplesOnline)' != 'true'">
+    <!-- The browser pages: the runtime, its build tasks, the trimmer. -->
+    <KnownRuntimePack Update="Microsoft.NETCore.App">
+      <LatestRuntimeFrameworkVersion Condition="'%(TargetFramework)' == 'net10.0' and $([System.String]::Copy('%(RuntimePackRuntimeIdentifiers)').Contains('browser-wasm'))">$(SamplesPackVersion)</LatestRuntimeFrameworkVersion>
+    </KnownRuntimePack>
+    <KnownWebAssemblySdkPack Update="Microsoft.NET.Sdk.WebAssembly.Pack">
+      <WebAssemblySdkPackVersion Condition="'%(TargetFramework)' == 'net10.0'">$(SamplesPackVersion)</WebAssemblySdkPackVersion>
+    </KnownWebAssemblySdkPack>
+    <KnownILLinkPack Update="Microsoft.NET.ILLink.Tasks">
+      <ILLinkPackVersion Condition="'%(TargetFramework)' == 'net10.0'">$(SamplesPackVersion)</ILLinkPackVersion>
+    </KnownILLinkPack>
+    <KnownAspNetCorePack Update="Microsoft.AspNetCore.App.Internal.Assets">
+      <AspNetCorePackVersion Condition="'%(TargetFramework)' == 'net10.0'">$(SamplesPackVersion)</AspNetCorePackVersion>
+    </KnownAspNetCorePack>
+    <!-- An SDK newer than .NET 10 comes without the .NET 10 reference assemblies. -->
+    <KnownFrameworkReference Update="Microsoft.NETCore.App;Microsoft.AspNetCore.App">
+      <TargetingPackVersion Condition="'%(TargetFramework)' == 'net10.0' and !Exists('$(SamplesPacks)/%(TargetingPackName)/%(TargetingPackVersion)')">$(SamplesPackVersion)</TargetingPackVersion>
+    </KnownFrameworkReference>
+    <KnownAppHostPack Update="Microsoft.NETCore.App">
+      <AppHostPackVersion Condition="'%(TargetFramework)' == 'net10.0' and !Exists('$(SamplesPacks)/Microsoft.NETCore.App.Host.win-x64/%(AppHostPackVersion)')">$(SamplesPackVersion)</AppHostPackVersion>
+    </KnownAppHostPack>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,45 @@
+WebSocketLite samples - what is in the Binaries folders
+=======================================================
+
+The folders .NET/Binaries, Java/Binaries and Python/Binaries hold unchanged copies of the packages the samples are built from.
+LICENSE.txt covers the source of the samples only. Each package has its own license; the text is in the package where a file is
+named, else at its address.
+
+WebSocketLite, all packages: evaluation only, see LICENSE.txt in each package; THIRD-PARTY-NOTICES.txt there has the texts of
+the libraries it uses (MemoryPack, ZstdSharp, NaCl.Core, Chaos.NaCl, msgpack, tweetnacl-java, zstd-jni, brotli4j and others).
+
+.NET (NuGet packages)
+---------------------
+Microsoft.*, System.*                     MIT             https://github.com/dotnet/runtime, .../aspnetcore, .../efcore
+                                                          (THIRD-PARTY-NOTICES in the packages)
+MemoryPack, .Core, .Generator             MIT             https://github.com/Cysharp/MemoryPack
+ZstdSharp.Port                            MIT             https://github.com/oleg-st/ZstdSharp
+NaCl.Core                                 MIT             https://github.com/daviddesmet/NaCl.Core
+Chaos.NaCl.Standard                       public domain   https://github.com/p3root/Chaos.NaCl
+SQLitePCLRaw.*                            Apache-2.0      https://github.com/ericsink/SQLitePCL.raw
+SQLite                                    public domain   https://sqlite.org (LICENSE.txt in the package)
+
+Java (jars)
+-----------
+brotli4j, brotli4j-service, native-*      Apache-2.0      https://github.com/hyperxpro/Brotli4j
+                                          (with Brotli: MIT, https://github.com/google/brotli)
+msgpack-core                              Apache-2.0      https://github.com/msgpack/msgpack-java
+sqlite-jdbc                               Apache-2.0      https://github.com/xerial/sqlite-jdbc (LICENSE in the jar)
+tweetnacl-java                            MIT             https://github.com/InstantWebP2P/tweetnacl-java
+zstd-jni                                  BSD-2-Clause    https://github.com/luben/zstd-jni (with Zstandard: BSD-3-Clause)
+
+Python (wheels; the license files are in *.dist-info)
+-----------------------------------------------------
+brotli                                    MIT             https://github.com/google/brotli
+cffi                                      MIT             https://github.com/python-cffi/cffi
+cryptography                              Apache-2.0 or BSD-3-Clause   https://github.com/pyca/cryptography
+msgpack                                   Apache-2.0      https://github.com/msgpack/msgpack-python
+pycparser                                 BSD-3-Clause    https://github.com/eliben/pycparser
+PyNaCl                                    Apache-2.0      https://github.com/pyca/pynacl (with libsodium: ISC)
+websocketlite                             its own         LICENSE.txt in the package (compiled with Cython: Apache-2.0,
+                                          and for Windows with start-up code of mingw-w64: ZPL-2.1)
+websockets                                BSD-3-Clause    https://github.com/python-websockets/websockets
+zstandard                                 BSD-3-Clause    https://github.com/indygreg/python-zstandard
+
+TradingDesk.App in Java/Binaries and Python/Binaries is the built Blazor app of the .NET sample: the .NET runtime for
+WebAssembly and the .NET packages above.
