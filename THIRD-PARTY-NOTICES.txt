@@ -1,7 +1,7 @@
 WebSocketLite samples - what is in the Binaries folders
 =======================================================
 
-The folders .NET/Binaries, Java/Binaries and Python/Binaries hold unchanged copies of the packages the samples are built from.
+The folders DotNet/Binaries, Java/Binaries and Python/Binaries hold unchanged copies of the packages the samples are built from.
 LICENSE.txt covers the source of the samples only. Each package has its own license; the text is in the package where a file is
 named, else at its address.
 

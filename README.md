@@ -5,7 +5,7 @@ Runnable samples for [WebSocketLite](https://github.com/WebSocketLite/WebSocketL
 The same two samples in three languages. Every library they use is in the repository, so nothing is downloaded when you build or run them.
 
 ```
-.NET\    Binaries\  the NuGet packages        Source\  WebSocketLite.Samples.sln
+DotNet\  Binaries\  the NuGet packages        Source\  WebSocketLite.Samples.sln
 Java\    Binaries\  the jars                  Source\  Build.java
 Python\  Binaries\  the wheels                Source\  install.py
 ```
@@ -21,7 +21,7 @@ The projects have the same names in all three: `WebSocketLite.Examples.<Sample>.
 
 | | Installed | Build |
 |---|---|---|
-| .NET | the .NET 10 or 11 SDK | `dotnet build` in `.NET/Source`, or Visual Studio. `nuget.config` and `Directory.Build.props` name `.NET/Binaries` as the only source; `-p:SamplesOnline=true` adds NuGet.org, for instance when your SDK asks for a pack of its own version |
+| .NET | the .NET 10 or 11 SDK | `dotnet build` in `DotNet/Source`, or Visual Studio. `nuget.config` and `Directory.Build.props` name `DotNet/Binaries` as the only source; `-p:SamplesOnline=true` adds NuGet.org, for instance when your SDK asks for a pack of its own version |
 | Java | a JDK, 21 or later | `java Build.java` in `Java/Source`: a jar per program in `out` |
 | Python | Python 3.11 to 3.14, on Windows or Linux (x64) or macOS (Apple silicon) | `python install.py` in `Python/Source`: an environment `.venv` with the packages |
 
@@ -36,9 +36,9 @@ The keys in the samples (PreSharedKey, TokenKey) are samples: generate your own 
 .NET, each in its own console:
 
 ```powershell
-cd .NET/Source/GettingStarted/WebSocketLite.Examples.GettingStarted.Server; dotnet run
-cd .NET/Source/GettingStarted/WebSocketLite.Examples.GettingStarted.Client; dotnet run
-cd .NET/Source/GettingStarted/WebSocketLite.Examples.GettingStarted.Blazor; dotnet run
+cd DotNet/Source/GettingStarted/WebSocketLite.Examples.GettingStarted.Server; dotnet run
+cd DotNet/Source/GettingStarted/WebSocketLite.Examples.GettingStarted.Client; dotnet run
+cd DotNet/Source/GettingStarted/WebSocketLite.Examples.GettingStarted.Blazor; dotnet run
 ```
 
 Java, in `Java/Source` after `java Build.java`:
@@ -60,14 +60,14 @@ Start one server first (it listens on ws://localhost:8080), then any number of c
 ## TradingDesk
 
 ```powershell
-cd .NET/Source/TradingDesk/WebSocketLite.Examples.TradingDesk.Launcher; dotnet dev-certs https --trust; dotnet run
+cd DotNet/Source/TradingDesk/WebSocketLite.Examples.TradingDesk.Launcher; dotnet dev-certs https --trust; dotnet run
 cd Java/Source; java -jar out/TradingDesk.Launcher.jar
 cd Python/Source; .venv/Scripts/python TradingDesk/WebSocketLite.Examples.TradingDesk.Launcher/program.py
 ```
 
 Any one of the three. The launcher starts every node in this console in order (hub, db, orders, market data, the Desk program with its three desks, the gateway), each once the one before listens, prefixes every line with the node it came from and opens the gateway in the browser (`--no-browser` skips that; .NET: `dotnet run -- --no-browser`). Ctrl+C stops everything, and so does closing the window: every node notices when the launcher ends. Each node can also be started on its own (the hub first), for instance to restart one while the others keep running. The .NET nodes run in their own project folders, those of Java and Python in `Source/out`, where they keep their data.
 
-Open https://localhost:7443 (.NET) or http://localhost:7443 (Java and Python) in up to three browser windows and sign in as different traders on the login page: `alice` / `alice-demo`, `bob` / `bob-demo`, `carol` / `carol-demo` (the db node adds them on first start). The full picture, with roles, networks, link types and boundaries, is in [architecture.svg](.NET/Source/TradingDesk/architecture.svg). The whole topology is in one place: `TradingDesk.json` (.NET), `DeskConfig.java`, `desk_config.py`.
+Open https://localhost:7443 (.NET) or http://localhost:7443 (Java and Python) in up to three browser windows and sign in as different traders on the login page: `alice` / `alice-demo`, `bob` / `bob-demo`, `carol` / `carol-demo` (the db node adds them on first start). The full picture, with roles, networks, link types and boundaries, is in [architecture.svg](DotNet/Source/TradingDesk/architecture.svg). The whole topology is in one place: `TradingDesk.json` (.NET), `DeskConfig.java`, `desk_config.py`.
 
 The browser app is the Blazor app of the .NET sample in all three; `Java/Binaries/TradingDesk.App` and `Python/Binaries/TradingDesk.App` have it already built. What differs in Java and Python: their gateway serves it over plain HTTP, so that no certificate is needed, and takes the app's link on port 7444, encrypted by WebSocketLite itself instead of TLS.
 
