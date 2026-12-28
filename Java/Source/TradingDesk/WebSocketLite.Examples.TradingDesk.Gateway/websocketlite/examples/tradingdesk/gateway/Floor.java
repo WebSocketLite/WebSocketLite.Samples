@@ -15,6 +15,7 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.locks.ReentrantLock;
 import websocketlite.examples.tradingdesk.shared.contracts.FloorGroup;
+import websocketlite.examples.tradingdesk.shared.contracts.FloorProxy;
 import websocketlite.examples.tradingdesk.shared.models.PresenceChange;
 
 /**
@@ -46,7 +47,7 @@ final class Floor {
 
     /** Takes the groups of the server; before it starts. */
     void open(RpcServer server) {
-        groups = FloorGroup.of(server);
+        groups = server.groups(FloorProxy.TYPE);
         // The network the floor lives in: "backend", the one the orders node shares (the gateway is in two).
         groups.network("backend");
         floor = groups.named("floor");

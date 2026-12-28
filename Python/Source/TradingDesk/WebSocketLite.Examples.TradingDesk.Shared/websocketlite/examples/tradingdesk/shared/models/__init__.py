@@ -11,8 +11,8 @@ from collections.abc import AsyncIterable as _AsyncIterable, Callable as _Callab
 from dataclasses import dataclass as _dataclass
 from typing import ClassVar as _ClassVar
 
-import websocketlite as _wsl
-from websocketlite import litepack as _lp
+import websocketlite_contracts as _wsl
+from websocketlite_contracts import litepack as _lp
 
 
 class PresenceChange(_enum.IntEnum):

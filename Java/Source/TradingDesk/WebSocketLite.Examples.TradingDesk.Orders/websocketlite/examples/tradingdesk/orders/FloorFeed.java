@@ -7,6 +7,7 @@ import io.github.websocketlite.RpcGroup;
 import io.github.websocketlite.RpcGroups;
 import io.github.websocketlite.RpcServer;
 import websocketlite.examples.tradingdesk.shared.contracts.FloorGroup;
+import websocketlite.examples.tradingdesk.shared.contracts.FloorProxy;
 import websocketlite.examples.tradingdesk.shared.models.ExecType;
 import websocketlite.examples.tradingdesk.shared.models.ExecutionReport;
 import websocketlite.examples.tradingdesk.shared.models.TapePrint;
@@ -23,7 +24,7 @@ final class FloorFeed {
 
     /** Takes the groups of the server; before it starts. */
     void open(RpcServer server) {
-        groups = FloorGroup.of(server);
+        groups = server.groups(FloorProxy.TYPE);
         // The same network as the floor on the gateway, else the groups do not meet.
         groups.network("backend");
         RpcGroup named = groups.named("floor");

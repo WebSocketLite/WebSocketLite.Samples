@@ -12,8 +12,8 @@ from dataclasses import dataclass as _dataclass
 from typing import ClassVar as _ClassVar
 
 import websocketlite.examples.tradingdesk.shared.models
-import websocketlite as _wsl
-from websocketlite import litepack as _lp
+import websocketlite_contracts as _wsl
+from websocketlite_contracts import litepack as _lp
 
 
 @_dataclass(frozen=True, slots=True)

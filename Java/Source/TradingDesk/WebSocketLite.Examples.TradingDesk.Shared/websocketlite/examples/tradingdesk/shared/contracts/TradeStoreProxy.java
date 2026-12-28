@@ -2,6 +2,7 @@
 package websocketlite.examples.tradingdesk.shared.contracts;
 
 import io.github.websocketlite.LitePack;
+import io.github.websocketlite.RpcCallSession;
 import io.github.websocketlite.RpcChannel;
 import io.github.websocketlite.RpcContracts;
 import io.github.websocketlite.RpcMethod;
@@ -10,7 +11,6 @@ import io.github.websocketlite.RpcProxy;
 import io.github.websocketlite.RpcService;
 import io.github.websocketlite.RpcStream;
 import io.github.websocketlite.RpcStreamInput;
-import io.github.websocketlite.RpcStreamSession;
 
 /** Calls WebSocketLite.Examples.TradingDesk.Shared.Contracts.ITradeStore on the other side of a channel. */
 public final class TradeStoreProxy extends RpcProxy {

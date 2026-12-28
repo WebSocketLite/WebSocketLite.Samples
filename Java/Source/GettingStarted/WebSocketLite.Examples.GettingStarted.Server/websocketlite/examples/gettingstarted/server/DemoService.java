@@ -3,6 +3,7 @@
 // The WebSocketLite packages it uses have their own license. See LICENSE.txt.
 package websocketlite.examples.gettingstarted.server;
 
+import io.github.websocketlite.RpcGroups;
 import java.time.Instant;
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
@@ -36,7 +37,7 @@ final class DemoService extends DemoServiceBase {
             throw new IllegalStateException("Authenticate first.");
         }
         System.out.println("[" + user + "] " + text);
-        new DemoServiceGroup(channel().groups().all()).messageOneWay(user, text);
+        new DemoServiceGroup(RpcGroups.of(channel()).all()).messageOneWay(user, text);
         return CompletableFuture.completedFuture(null);
     }
 

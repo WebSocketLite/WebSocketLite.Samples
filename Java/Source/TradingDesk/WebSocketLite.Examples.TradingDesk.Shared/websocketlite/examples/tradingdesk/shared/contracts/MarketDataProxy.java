@@ -2,6 +2,7 @@
 package websocketlite.examples.tradingdesk.shared.contracts;
 
 import io.github.websocketlite.LitePack;
+import io.github.websocketlite.RpcCallSession;
 import io.github.websocketlite.RpcChannel;
 import io.github.websocketlite.RpcContracts;
 import io.github.websocketlite.RpcMethod;
@@ -10,7 +11,6 @@ import io.github.websocketlite.RpcProxy;
 import io.github.websocketlite.RpcService;
 import io.github.websocketlite.RpcStream;
 import io.github.websocketlite.RpcStreamInput;
-import io.github.websocketlite.RpcStreamSession;
 
 /** Calls WebSocketLite.Examples.TradingDesk.Shared.Contracts.IMarketData on the other side of a channel. */
 public final class MarketDataProxy extends RpcProxy {
@@ -77,11 +77,11 @@ public final class MarketDataProxy extends RpcProxy {
 
     /** Calls Ticks. */
     public RpcStream<websocketlite.examples.tradingdesk.shared.models.PriceTick> ticksAsync(java.util.List<String> symbols) {
-        return ticksAsync(symbols, (RpcStreamSession) null);
+        return ticksAsync(symbols, (RpcCallSession) null);
     }
 
     /** Calls Ticks in a named session, or in none with null: a later call of the session goes on where this one ends. */
-    public RpcStream<websocketlite.examples.tradingdesk.shared.models.PriceTick> ticksAsync(java.util.List<String> symbols, RpcStreamSession session) {
+    public RpcStream<websocketlite.examples.tradingdesk.shared.models.PriceTick> ticksAsync(java.util.List<String> symbols, RpcCallSession session) {
         return channel().stream(TICKS, new RpcStreamInput<?>[] {}, (ids, sessions) -> new websocketlite.examples.tradingdesk.shared.contracts.TicksRequest(symbols, ids[0], sessions), websocketlite.examples.tradingdesk.shared.models.PriceTick.CODEC, session);
     }
 }

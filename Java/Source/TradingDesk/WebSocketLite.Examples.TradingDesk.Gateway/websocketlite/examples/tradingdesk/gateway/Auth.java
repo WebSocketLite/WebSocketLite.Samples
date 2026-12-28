@@ -4,6 +4,7 @@
 package websocketlite.examples.tradingdesk.gateway;
 
 import io.github.websocketlite.RpcChannel;
+import io.github.websocketlite.RpcServer;
 import java.time.Duration;
 import websocketlite.examples.tradingdesk.shared.infrastructure.Tokens;
 import websocketlite.examples.tradingdesk.shared.infrastructure.UnauthorizedAccessException;
@@ -46,6 +47,6 @@ final class Auth {
         if (!user.equals(channel.peer().remoteName())) {
             return "";
         }
-        return channel.peer().server().mesh().addChild(user, java.util.List.of("trader"), "Trader app", java.util.Map.of());
+        return RpcServer.of(channel).mesh().addChild(user, java.util.List.of("trader"), "Trader app", java.util.Map.of());
     }
 }
