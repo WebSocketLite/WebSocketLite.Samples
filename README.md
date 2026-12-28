@@ -26,7 +26,7 @@ The projects have the same names in all three: `WebSocketLite.Examples.<Sample>.
 | Java | a JDK, 21 or later | `java Build.java` in `Java/Source`: a jar per program in `out` |
 | Python | Python 3.11 to 3.14, on Windows or Linux (x64) or macOS (Apple silicon) | `python install.py` in `Python/Source`: an environment `.venv` with the packages |
 
-The samples are source code to read and change; WebSocketLite itself is in `Binaries` as compiled libraries without its source. The Python package is compiled for each Python version and system above (`websocketlite-22.3.0-cp313-cp313-win_amd64.whl` is the one for Python 3.13 on Windows), and `install.py` takes the right one. The generated contracts in the Java and Python `Shared` folders need only the small contracts package (`websocketlite-contracts`); the programs use the full library, which brings it along.
+The samples are source code to read and change; WebSocketLite itself is in `Binaries` as compiled libraries without its source. The Python package is compiled for each Python version and system above (`websocketlite-22.3.1-cp313-cp313-win_amd64.whl` is the one for Python 3.13 on Windows), and `install.py` takes the right one. The generated contracts in the Java and Python `Shared` folders need only the small contracts package (`websocketlite-contracts`); the programs use the full library, which brings it along.
 
 The first .NET build after you change a contract can fail once with WSL001 "Build again": the generator has written the `.g.cs` file next to the contract, and the second build uses it. `dotnet build -p:WriteForeign=true` also writes the contracts for Java and Python, to `obj/foreign` of the `Shared` project.
 
