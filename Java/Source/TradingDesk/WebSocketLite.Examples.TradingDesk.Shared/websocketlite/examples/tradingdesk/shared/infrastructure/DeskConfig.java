@@ -26,10 +26,10 @@ public final class DeskConfig {
     public static final int DB = 9303;
     /** Where the gateway serves the page. */
     public static final int PAGE = 7443;
-    /** Where the gateway takes the links of the apps. */
+    /** Where the gateway takes the links of the apps (wss). */
     public static final int APPS = 7444;
     /** What to open in the browser. */
-    public static final String GATEWAY_URL = "http://localhost:" + PAGE;
+    public static final String GATEWAY_URL = "https://localhost:" + PAGE;
 
     /** Signs the traders' tokens. A sample: generate your own for anything real. */
     public static final byte[] TOKEN_KEY = Base64.getDecoder().decode("n+jeXzmfkq6rdEKibsqKNR2VMgqfLE73cM2/bty1M88=");

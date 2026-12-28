@@ -21,8 +21,8 @@ DB = 9303
 PAGE = 7443
 """Where the gateway serves the page."""
 APPS = 7444
-"""Where the gateway takes the links of the apps."""
-GATEWAY_URL = f"http://localhost:{PAGE}"
+"""Where the gateway takes the links of the apps (wss)."""
+GATEWAY_URL = f"https://localhost:{PAGE}"
 """What to open in the browser."""
 
 TOKEN_KEY = base64.b64decode("n+jeXzmfkq6rdEKibsqKNR2VMgqfLE73cM2/bty1M88=")

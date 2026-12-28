@@ -200,7 +200,6 @@ namespace WebSocketLite.Examples.TradingDesk.App
         {
             RpcOptions options = RpcConfiguration.Load(_configuration, "gateway");
             options.Name = account;
-            // The Java and Python gateways serve the same app without a certificate: their links use WebSocketLite's own encryption.
             _link = options.UseTls ? "TLS" : "an encrypted link";
             var client = new RpcClient(options, null, _loggerFactory, c => [new TraderService(c, OnWhisper)]);
             try

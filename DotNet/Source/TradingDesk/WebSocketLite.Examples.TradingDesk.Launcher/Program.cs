@@ -105,7 +105,7 @@ Process Start(string name, string project, ConsoleColor color)
     info.UseShellExecute = false;
     info.RedirectStandardOutput = true;
     info.RedirectStandardError = true;
-    // The gateway serves the app from the source tree and uses the development certificate.
+    // The gateway serves the app from the source tree .
     info.Environment["ASPNETCORE_ENVIRONMENT"] = "Development";
     if (args.Contains("--debug"))
     {

@@ -26,7 +26,7 @@
       }
     },
     "Endpoints": {
-      // HTTPS on GatewayUrl (ASP.NET): serves the app and takes its WebSocket. Encrypted app links: TLS covers them, so
+      // HTTPS (ASP.NET): serves the app on GatewayUrl and takes its WebSocket on LinksUrl. Encrypted app links: TLS covers them, so
       // WebSocketLite skips its own link encryption there (RequireEncryption methods are encrypted on top).
       "gateway": {
         "UseEncryption": true,
@@ -69,7 +69,9 @@
     }
   },
   "TradingDesk": {
+    // The page, and where the gateway takes the links of the apps (wss).
     "GatewayUrl": "https://localhost:7443",
+    "LinksUrl": "https://localhost:7444",
     // Signs the traders' tokens. A sample: generate your own for anything real.
     "TokenKey": "n+jeXzmfkq6rdEKibsqKNR2VMgqfLE73cM2/bty1M88=",
     "Database": "data/tradingdesk.db",

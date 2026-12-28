@@ -21,8 +21,8 @@
             <div class="features-view">
                 @if (Configuration["TradingDesk:Backend"] is { Length: > 0 } backend)
                 {
-                    <p class="muted">The nodes behind this page are written in @backend and are the same as the .NET ones described here, class by class. Differences: this
-                        page is served over plain HTTP, its link uses WebSocketLite's own encryption instead of TLS, and settings are in code.</p>
+                    <p class="muted">The nodes behind this page are written in @backend and are the same as the .NET ones described here, class by class. The
+                        links have the same protection and compression; the settings are in code.</p>
                 }
                 <table>
                     <thead>
@@ -110,7 +110,7 @@
             "SignIn, PlaceOrder and Whisper (app to gateway), Verify (gateway to db over a plain link)."),
         new("Security", "TLS outside, plain inside",
             "A link over TLS skips WSL link encryption (RegisterClientAsync with transportEncrypted); other links are plain WebSockets unless the server turns encryption on.",
-            "Browsers reach the gateway over HTTPS on 7443; behind it every hop (9300-9303) is a plain WebSocket."),
+            "Browsers load the page over HTTPS on 7443 and link to the gateway over wss on 7444; behind it every hop (9300-9303) is a plain WebSocket."),
         new("Security", "Per-channel authorization",
             "RpcChannel.SetUser and SetTrust keep a decision per channel, so a token is checked once, not on every call.",
             "The gateway checks the signed token on the first call of each channel (Auth.Authorize) and sets the trader as the channel's user."),

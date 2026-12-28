@@ -4,7 +4,8 @@
 package websocketlite.examples.tradingdesk.gateway;
 
 import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
+import com.sun.net.httpserver.HttpsConfigurator;
+import com.sun.net.httpserver.HttpsServer;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.URISyntaxException;
@@ -13,6 +14,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
 import java.util.concurrent.Executors;
+import javax.net.ssl.SSLContext;
 import websocketlite.examples.tradingdesk.shared.infrastructure.DeskConfig;
 
 /** Serves the app: the files of ../Binaries/TradingDesk.App, which is the Blazor app of the .NET sample, already built. */
@@ -32,20 +34,21 @@ final class Page {
         settings = """
             {
               "TradingDesk": { "Backend": "Java" },
-              "Rpc": { "Endpoints": { "gateway": { "Dial": [ { "Host": "localhost", "Port": %d } ] } } }
+              "Rpc": { "Endpoints": { "gateway": { "Dial": [ { "Host": "localhost", "Port": %d } ], "UseTls": true } } }
             }
             """.formatted(port).getBytes(StandardCharsets.UTF_8);
     }
 
-    /** Listens on this machine alone. */
-    static void start(int port, int apps) throws IOException, URISyntaxException {
+    /** Listens on this machine alone, over HTTPS. */
+    static void start(int port, int apps, SSLContext tls) throws IOException, URISyntaxException {
         // This class is in out/TradingDesk.Gateway.jar.
         Path jar = Path.of(Page.class.getProtectionDomain().getCodeSource().getLocation().toURI());
         Path folder = jar.resolve("../../../Binaries/TradingDesk.App").normalize();
         if (!Files.isRegularFile(folder.resolve("index.html"))) {
             throw new IOException("The app is not at " + folder);
         }
-        HttpServer server = HttpServer.create(DeskConfig.at(port), 0);
+        HttpsServer server = HttpsServer.create(DeskConfig.at(port), 0);
+        server.setHttpsConfigurator(new HttpsConfigurator(tls));
         server.createContext("/", new Page(folder, apps)::handle);
         server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
         server.start();

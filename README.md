@@ -8,6 +8,7 @@ The same two samples in three languages. Every library they use is in the reposi
 DotNet\  Binaries\  the NuGet packages        Source\  WebSocketLite.Samples.sln
 Java\    Binaries\  the jars                  Source\  Build.java
 Python\  Binaries\  the wheels                Source\  install.py
+Certificate\  the certificate of all samples, made on your machine
 ```
 
 | Sample | Shows |
@@ -15,7 +16,7 @@ Python\  Binaries\  the wheels                Source\  install.py
 | GettingStarted | The smallest thing to run: one service `IDemoService` (Authenticate, SendMessage with the server's Message to every client, GetUpperLowerCase, GetPrice, Sum and a Blob Upload), a console server and a console client; .NET also has a Blazor client |
 | TradingDesk | Everything in one app: up to three traders in the browser behind a gateway, a hub, an orders node, a db node (SQLite: trader accounts and every execution), a market data node and three dealing desks (execution workers, one process starts all three) on a mesh. A login page (passwords hashed in the db, checked by the gateway, the token kept per tab), a floor chat docked on every page with pop-ups when traders sign in or out, calls (quotes), a server stream (prices), durable queues (orders: competing workers, retries, dead letters, TTL), FIX-style execution reports journaled per account and replayed from the last one seen after any restart, mesh groups (the tape, presence, chat, notices per user), peer to peer between apps (`@gateway/<name>` child agents), `RequireEncryption` and `RequireCompression` per method |
 
-The projects have the same names in all three: `WebSocketLite.Examples.<Sample>.<Project>`. The contracts are C# interfaces in the .NET `Shared` projects; the `Shared` folders of Java and Python are generated from them. So the languages mix: a Java client talks to the .NET GettingStarted server, and any node of one trading desk can be replaced by that of another (start it in place of the other, on the same port). For that the .NET desk uses the LitePack serializer (`Serializer` in `TradingDesk.json`), which all three have.
+The projects have the same names in all three: `WebSocketLite.Examples.<Sample>.<Project>`. The contracts are C# interfaces in the .NET `Shared` projects; the `Shared` folders of Java and Python are generated from them. So the languages mix: a Java client talks to the .NET GettingStarted server, and any node of one trading desk can be replaced by that of another (start it in place of the other, on the same port). All three use the same certificate, ports, protection and compression, so nothing has to be set for it. For that the .NET desk uses the LitePack serializer (`Serializer` in `TradingDesk.json`), which all three have.
 
 ## What you need
 
@@ -25,11 +26,23 @@ The projects have the same names in all three: `WebSocketLite.Examples.<Sample>.
 | Java | a JDK, 21 or later | `java Build.java` in `Java/Source`: a jar per program in `out` |
 | Python | Python 3.11 to 3.14, on Windows or Linux (x64) or macOS (Apple silicon) | `python install.py` in `Python/Source`: an environment `.venv` with the packages |
 
-The samples are source code to read and change; WebSocketLite itself is in `Binaries` as compiled libraries without its source. The Python package is compiled for each Python version and system above (`websocketlite-22.2.0-cp313-cp313-win_amd64.whl` is the one for Python 3.13 on Windows), and `install.py` takes the right one. The generated contracts in the Java and Python `Shared` folders need only the small contracts package (`websocketlite-contracts`); the programs use the full library, which brings it along.
+The samples are source code to read and change; WebSocketLite itself is in `Binaries` as compiled libraries without its source. The Python package is compiled for each Python version and system above (`websocketlite-22.3.0-cp313-cp313-win_amd64.whl` is the one for Python 3.13 on Windows), and `install.py` takes the right one. The generated contracts in the Java and Python `Shared` folders need only the small contracts package (`websocketlite-contracts`); the programs use the full library, which brings it along.
 
 The first .NET build after you change a contract can fail once with WSL001 "Build again": the generator has written the `.g.cs` file next to the contract, and the second build uses it. `dotnet build -p:WriteForeign=true` also writes the contracts for Java and Python, to `obj/foreign` of the `Shared` project.
 
 The keys in the samples (PreSharedKey, TokenKey) are samples: generate your own for anything real (32 random bytes as base64).
+
+## The certificate
+
+Every server takes its clients over wss with one certificate, whatever its language. It is made for `localhost` by the first server you start, into the folder `Certificate`: `localhost.pfx` for .NET and Java, `localhost.pem` and `localhost-key.pem` for Python. It stays on your machine (git ignores it), is good for two years and is replaced when it ends. To use another one, put its three files there (the password of the `.pfx` is `samples`).
+
+Java and Python clients read it from there and trust it. Browsers and .NET clients ask the system, so tell the system once, after the first server has started, in the folder of the repository:
+
+```powershell
+certutil -user -addstore Root Certificate/localhost.pem
+```
+
+Windows asks whether to install it; restart the browser after that. On macOS: `security add-trusted-cert -p ssl -k ~/Library/Keychains/login.keychain-db Certificate/localhost.pem`. On Linux (Debian, Ubuntu), for .NET: copy it to `/usr/local/share/ca-certificates/websocketlite-samples.crt` and run `sudo update-ca-certificates`; browsers there have a list of their own in their settings. To undo it on Windows: `certutil -user -store Root localhost` lists the certificates for localhost, and `certutil -user -delstore Root <serial number>` removes the one of `O=WebSocketLite samples`.
 
 ## GettingStarted
 
@@ -55,30 +68,30 @@ Python, in `Python/Source` after `python install.py` (`.venv/bin/python` on Linu
 .venv/Scripts/python GettingStarted/WebSocketLite.Examples.GettingStarted.Client/program.py
 ```
 
-Start one server first (it listens on ws://localhost:8080), then any number of clients in any language and browser tabs (http://localhost:5131). Sign in with any name and the password `demo` (`Authenticate` is `RequireEncryption`, so it is encrypted on the plain link). A line typed in the console, or sent from the page, goes to the server (`SendMessage`), which passes it to every client with one group send (`Message`). In the console client: `/sum 1 2 3`, `/price MSFT`, `/case Hello`, `/upload <file>`; the page has a button for each and a file picker (uploads up to 100 MB, the server's `MaxMessageSize`).
+Start one server first (it listens on wss://localhost:8080), then any number of clients in any language and browser tabs (http://localhost:5131). Sign in with any name and the password `demo` (`Authenticate` is `RequireEncryption`, so WebSocketLite encrypts it inside TLS too). A line typed in the console, or sent from the page, goes to the server (`SendMessage`), which passes it to every client with one group send (`Message`). In the console client: `/sum 1 2 3`, `/price MSFT`, `/case Hello`, `/upload <file>`; the page has a button for each and a file picker (uploads up to 100 MB, the server's `MaxMessageSize`).
 
 ## TradingDesk
 
 ```powershell
-cd DotNet/Source/TradingDesk/WebSocketLite.Examples.TradingDesk.Launcher; dotnet dev-certs https --trust; dotnet run
+cd DotNet/Source/TradingDesk/WebSocketLite.Examples.TradingDesk.Launcher; dotnet run
 cd Java/Source; java -jar out/TradingDesk.Launcher.jar
 cd Python/Source; .venv/Scripts/python TradingDesk/WebSocketLite.Examples.TradingDesk.Launcher/program.py
 ```
 
 Any one of the three. The launcher starts every node in this console in order (hub, db, orders, market data, the Desk program with its three desks, the gateway), each once the one before listens, prefixes every line with the node it came from and opens the gateway in the browser (`--no-browser` skips that; .NET: `dotnet run -- --no-browser`). Ctrl+C stops everything, and so does closing the window: every node notices when the launcher ends. Each node can also be started on its own (the hub first), for instance to restart one while the others keep running. The .NET nodes run in their own project folders, those of Java and Python in `Source/out`, where they keep their data.
 
-Open https://localhost:7443 (.NET) or http://localhost:7443 (Java and Python) in up to three browser windows and sign in as different traders on the login page: `alice` / `alice-demo`, `bob` / `bob-demo`, `carol` / `carol-demo` (the db node adds them on first start). The full picture, with roles, networks, link types and boundaries, is in [architecture.svg](DotNet/Source/TradingDesk/architecture.svg). The whole topology is in one place: `TradingDesk.json` (.NET), `DeskConfig.java`, `desk_config.py`.
+[Trust the certificate](#the-certificate) once, then open https://localhost:7443 in up to three browser windows and sign in as different traders on the login page: `alice` / `alice-demo`, `bob` / `bob-demo`, `carol` / `carol-demo` (the db node adds them on first start). The full picture, with roles, networks, link types and boundaries, is in [architecture.svg](DotNet/Source/TradingDesk/architecture.svg). The whole topology is in one place: `TradingDesk.json` (.NET), `DeskConfig.java`, `desk_config.py`.
 
-The browser app is the Blazor app of the .NET sample in all three; `Java/Binaries/TradingDesk.App` and `Python/Binaries/TradingDesk.App` have it already built. What differs in Java and Python: their gateway serves it over plain HTTP, so that no certificate is needed, and takes the app's link on port 7444, encrypted by WebSocketLite itself instead of TLS.
+The browser app is the Blazor app of the .NET sample in all three; `Java/Binaries/TradingDesk.App` and `Python/Binaries/TradingDesk.App` have it already built. Every gateway serves it over HTTPS on port 7443 and takes its link over wss on port 7444.
 
 ```
-browser apps ──TLS──> Gateway (7443, mesh agent) ──plain──> Hub (9300) <──plain── MarketData (9302), desk1-3
+browser apps ──TLS──> Gateway (7443, 7444, mesh agent) ──plain──> Hub (9300) <──plain── MarketData (9302), desk1-3
                               ├──────────plain────────> Orders (9301): queues + execution journal on disk
                               └──────────plain────────> Db (9303): accounts + executions (SQLite)
 ```
 
 - **Login.** `/login` signs in with an account and password. The gateway asks the db node (`IAccounts.Verify`, over its plain link: the method is `RequireEncryption`, so the password is encrypted there too), which checks a salted PBKDF2-SHA256 hash in SQLite, records the login and locks an account for a minute after five wrong passwords. The gateway answers with a signed token valid 8 hours; the app keeps it in sessionStorage, so a reload signs in again without the password and every tab can be another trader. Sign out closes the link.
-- **Outside TLS, inside plain (.NET; Java and Python: see above).** The apps reach the gateway over HTTPS (the ASP.NET development certificate); behind it every link is a plain WebSocket without TLS or link encryption, and compression is off. Per method: `SignIn`, `PlaceOrder` and the app-to-app `Whisper` are `RequireEncryption` (encrypted on the TLS hop as well), the instrument list and the execution report streams are `RequireCompression` (compressed on the plain hops too). The browser has no Brotli, so `Shared` references WebSocketLite.Zstd.
+- **Outside TLS, inside plain.** The apps reach the gateway over HTTPS and wss (the certificate of the samples); behind it every link is a plain WebSocket without TLS or link encryption, and compression is off. Per method: `SignIn`, `PlaceOrder` and the app-to-app `Whisper` are `RequireEncryption` (encrypted on the TLS hop as well), the instrument list and the execution report streams are `RequireCompression` (compressed on the plain hops too). The browser has no Brotli, so `Shared` references WebSocketLite.Zstd.
 - **Calls and a server stream.** Prices come from the market data node (a simulated market that ticks four times a second) through the mesh route `@marketdata` (`ClientNetworks: market`): a quote is a call, the price ladder is an `IAsyncEnumerable<PriceTick>` stream.
 - **Durable queue.** `PlaceOrder` publishes to the queue `orders` on the orders node (confirmed once on disk, TTL 10 minutes). The three dealing desks `desk1`, `desk2` and `desk3` (processes of their own, started by the `Desk` program) compete for it, two orders at a time each: desk *n* fills in *n* legs, each at a firm quote it asks the market data node for over a direct link, journals each fill on the orders node and then stores it in the db node's `executions` table (`ITradeStore.Save`, idempotent by execution id like the journal; the order is acknowledged after both); the tape and the reports name the desk that filled. An order over 1,000,000 is refused by every desk, three times, then goes to `orders.dead`, which the orders node turns into a Rejected report and a notice.
 - **Execution reports that survive restarts.** Each fill is a FIX-style `ExecutionReport` with a per-account sequence number, appended to a journal (`storage/executions`) and fsynced; the execution id (order id and leg) keeps a redelivered order from being journaled twice. The app reads `Reports(afterSeq)` from the last number it showed: stop the orders node, the gateway or the browser and the stream reopens where it stopped. Reopen the app after closing it and the reports that came in meanwhile are marked "new while away" (the last number seen is kept in localStorage).

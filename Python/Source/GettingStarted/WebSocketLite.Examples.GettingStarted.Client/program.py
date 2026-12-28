@@ -5,6 +5,7 @@
 import asyncio
 from pathlib import Path
 
+import sample_certificate
 from websocketlite import RpcClient
 from websocketlite.examples.gettingstarted.shared import DemoServiceProxy
 
@@ -12,8 +13,9 @@ from websocketlite.examples.gettingstarted.shared import DemoServiceProxy
 async def main():
     """Runs until /quit."""
     name = (await read("Your name: ") or "").strip() or "guest"
-    print("Connecting to localhost:8080 (start the server first)...")
-    async with RpcClient("ws://localhost:8080/ws", name) as client:
+    print("Connecting to wss://localhost:8080 (start the server first)...")
+    # Trusts the certificate of the samples. Every other link setting comes from the server when it connects.
+    async with RpcClient("wss://localhost:8080/ws", name, ssl=sample_certificate.client_context()) as client:
         # A channel to the server's DemoService. Messages the server sends on it go to on_message.
         demo = await DemoServiceProxy.open(client)
         demo.on_message(lambda message: print(f"[{message.user}] {message.text}", flush=True))

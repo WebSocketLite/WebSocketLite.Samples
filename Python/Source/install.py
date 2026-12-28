@@ -4,7 +4,7 @@
 """Makes a Python environment for the samples from ../Binaries alone: python install.py (Python 3.11 or later).
 
 It creates .venv next to this file, installs the packages of ../Binaries into it without asking the internet, and lets it
-find the contracts of the samples (the Shared folders). Run a program with .venv/Scripts/python (Windows) or .venv/bin/python.
+find the contracts of the samples (the Shared folders) and sample_certificate.py. Run a program with .venv/Scripts/python (Windows) or .venv/bin/python.
 """
 import subprocess
 import sys
@@ -28,7 +28,7 @@ def main():
         sys.exit("Binaries has no package for this Python version and system: see the README.")
 
     packages = Path(sysconfig.get_path("purelib", "nt_venv" if windows else "posix_venv", {"base": str(folder), "platbase": str(folder)}))
-    shared = sorted(str(path) for path in source.glob("*/*.Shared"))
+    shared = [str(source), *sorted(str(path) for path in source.glob("*/*.Shared"))]
     (packages / "samples.pth").write_text("\n".join(shared) + "\n", encoding="utf-8")
     print(f"Ready. Start a program with {python.relative_to(source)}, for example its GettingStarted server:")
     print(f"  {python.relative_to(source)} GettingStarted/WebSocketLite.Examples.GettingStarted.Server/program.py")

@@ -2,7 +2,9 @@
 // Sample code under the MIT License: use, copy and change it freely, in any project.
 // The WebSocketLite packages it uses have their own license. See LICENSE.txt.
 
+using System.Security.Cryptography.X509Certificates;
 using Microsoft.AspNetCore.WebSockets;
+using WebSocketLite.Examples;
 using WebSocketLite.Examples.TradingDesk.Gateway;
 using WebSocketLite.Examples.TradingDesk.Shared.Contracts;
 using WebSocketLite.Examples.TradingDesk.Shared.Infrastructure;
@@ -11,15 +13,18 @@ using WebSocketLite.Server;
 using WebSocketLite.Shared;
 using WebSocketLite;
 
-// The gateway: one ASP.NET app on https://localhost:7443 (the development certificate) that serves the Blazor app and takes
-// its WebSocket on the same origin. It is a mesh agent without a listener of its own: the sockets ASP.NET accepts are passed
+// The gateway: one ASP.NET app that serves the Blazor app on https://localhost:7443 and takes its WebSocket on
+// wss://localhost:7444, as the Java and Python gateways do, with the certificate of the samples. It is a mesh agent without a listener of its own: the sockets ASP.NET accepts are passed
 // to its server, flagged as TLS. Behind it, it dials the hub and the orders node over plain links.
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddJsonFile(Path.Combine(AppContext.BaseDirectory, "tradingdesk.json"), optional: false);
 // TRADINGDESK_Logging__LogLevel__WebSocketLite=Debug and the like override the file (the launcher's --debug sets that one).
 builder.Configuration.AddEnvironmentVariables("TRADINGDESK_");
 string url = builder.Configuration["TradingDesk:GatewayUrl"] ?? "https://localhost:7443";
-builder.WebHost.UseUrls(url);
+string links = builder.Configuration["TradingDesk:LinksUrl"] ?? "https://localhost:7444";
+builder.WebHost.UseUrls(url, links);
+X509Certificate2 certificate = X509CertificateLoader.LoadPkcs12FromFile(SampleCertificate.Get(), SampleCertificate.Password);
+builder.WebHost.ConfigureKestrel(kestrel => kestrel.ConfigureHttpsDefaults(https => https.ServerCertificate = certificate));
 // The app project's files when run from the source tree (a published gateway has them in wwwroot).
 builder.WebHost.UseStaticWebAssets();
 // Log levels come from the "Logging" section of tradingdesk.json.

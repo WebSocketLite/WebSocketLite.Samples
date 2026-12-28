@@ -14,7 +14,7 @@ namespace WebSocketLite.Examples.GettingStarted.Shared
     [RpcService(Groups = true)]
     public interface IDemoService
     {
-        /// <summary>Signs in (any name, password "demo"). Always encrypted, even on a plain link. Returns a greeting, or null when refused.</summary>
+        /// <summary>Signs in (any name, password "demo"). Always encrypted, inside wss too. Returns a greeting, or null when refused.</summary>
         [RpcMethod(RpcMethodFlags.RequireEncryption, LogLevel = LogLevel.Information)]
         string? Authenticate(string userName, [StringFormatterText(mask: true)] string password);
 

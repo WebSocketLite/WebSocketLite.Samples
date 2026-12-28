@@ -37,7 +37,7 @@ public final class Build {
             Path source = root.resolve(sample);
             Path classes = root.resolve("out/classes").resolve(sample);
             clear(classes);
-            compile(source, classes, binaries, libraries);
+            compile(root.resolve("Common"), source, classes, binaries, libraries);
             for (Path program : find(source, "Program.java")) {
                 // .../WebSocketLite.Examples.<Sample>.<Project>/<package>/Program.java
                 Path project = source.resolve(source.relativize(program).getName(0));
@@ -47,12 +47,14 @@ public final class Build {
         }
     }
 
-    /** Runs the compiler over one sample. */
-    private static void compile(Path source, Path classes, Path binaries, List<String> libraries) throws IOException {
+    /** Runs the compiler over one sample and what the samples have in common. */
+    private static void compile(Path common, Path source, Path classes, Path binaries, List<String> libraries) throws IOException {
         var arguments = new ArrayList<>(List.of("--release", "21", "-encoding", "UTF-8", "-d", classes.toString(), "-cp",
             String.join(java.io.File.pathSeparator, libraries.stream().map(name -> binaries.resolve(name).toString()).toList())));
-        for (Path file : find(source, ".java")) {
-            arguments.add(file.toString());
+        for (Path folder : List.of(common, source)) {
+            for (Path file : find(folder, ".java")) {
+                arguments.add(file.toString());
+            }
         }
         var compiler = ToolProvider.getSystemJavaCompiler();
         if (compiler == null) {

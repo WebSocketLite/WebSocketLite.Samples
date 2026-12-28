@@ -42,12 +42,20 @@ class _Page(http.server.SimpleHTTPRequestHandler):
         """Says nothing."""
 
 
-def start(port, apps):
+class _Server(http.server.ThreadingHTTPServer):
+    """Serves over HTTPS. The TLS handshake is done by the thread of each connection, not by the one that accepts them all."""
+
+    def handle_error(self, *_):
+        """Says nothing: a browser that does not trust the certificate, or the launcher's look at the port."""
+
+
+def start(port, apps, tls):
     """Listens on this machine alone, on threads of its own: only the files of the page go this way."""
     folder = Path(__file__).resolve().parents[3] / "Binaries" / "TradingDesk.App"
     if not (folder / "index.html").is_file():
         raise FileNotFoundError(f"The app is not at {folder}")
     _Page.settings = json.dumps({"TradingDesk": {"Backend": "Python"},
-                                 "Rpc": {"Endpoints": {"gateway": {"Dial": [{"Host": "localhost", "Port": apps}]}}}}).encode()
-    server = http.server.ThreadingHTTPServer(("localhost", port), functools.partial(_Page, directory=folder))
+                                 "Rpc": {"Endpoints": {"gateway": {"Dial": [{"Host": "localhost", "Port": apps}], "UseTls": True}}}}).encode()
+    server = _Server(("localhost", port), functools.partial(_Page, directory=folder))
+    server.socket = tls.wrap_socket(server.socket, server_side=True, do_handshake_on_connect=False)
     threading.Thread(target=server.serve_forever, daemon=True).start()

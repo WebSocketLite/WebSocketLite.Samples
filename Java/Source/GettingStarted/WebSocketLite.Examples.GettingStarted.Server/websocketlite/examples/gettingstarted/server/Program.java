@@ -5,8 +5,9 @@ package websocketlite.examples.gettingstarted.server;
 
 import io.github.websocketlite.RpcServer;
 import java.net.InetSocketAddress;
+import websocketlite.examples.SampleCertificate;
 
-/** Hosts IDemoService on ws://localhost:8080. */
+/** Hosts IDemoService on wss://localhost:8080. */
 public final class Program {
     /** Never made. */
     private Program() {
@@ -14,11 +15,12 @@ public final class Program {
 
     /** Runs until Enter. */
     public static void main(String[] args) throws Exception {
-        // Uploads up to 100 MB.
-        var options = new RpcServer.Options().maxMessageSize(100 * 1024 * 1024);
+        // wss, with the certificate of the samples. No Unix sockets, so that a client on this machine stays on wss too. Uploads up
+        // to 100 MB.
+        var options = new RpcServer.Options().ssl(SampleCertificate.context()).unixSocket(false).maxMessageSize(100 * 1024 * 1024);
         try (var server = new RpcServer("server", options, DemoService::new)) {
             server.start(new InetSocketAddress("localhost", 8080));
-            System.out.println("Listening on ws://localhost:8080. Press Enter to stop.");
+            System.out.println("Listening on wss://localhost:8080. Press Enter to stop.");
             System.in.read();
         }
     }

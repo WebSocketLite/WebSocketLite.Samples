@@ -19,7 +19,7 @@ string name = Console.ReadLine() is { Length: > 0 } typed ? typed : "guest";
 RpcOptions options = RpcConfiguration.Load(configuration, "server");
 options.Name = name;
 await using var client = new RpcClient(options);
-Console.WriteLine("Connecting to localhost:8080 (start the server first)...");
+Console.WriteLine("Connecting to wss://localhost:8080 (start the server first)...");
 await client.ConnectAsync(ConnectionMode.Wait);
 
 // A channel to the server's DemoService. Messages the server sends on it raise MessageReceived.

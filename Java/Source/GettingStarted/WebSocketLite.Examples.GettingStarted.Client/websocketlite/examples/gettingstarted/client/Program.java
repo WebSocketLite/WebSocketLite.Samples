@@ -12,6 +12,7 @@ import java.nio.file.Path;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.concurrent.CompletionException;
+import websocketlite.examples.SampleCertificate;
 import websocketlite.examples.gettingstarted.shared.DemoServiceProxy;
 
 /** Connects to the server (start it first, that of any language), signs in and reads commands. */
@@ -31,8 +32,10 @@ public final class Program {
         String typed = input.readLine();
         String name = typed == null || typed.isBlank() ? "guest" : typed.strip();
 
-        System.out.println("Connecting to localhost:8080 (start the server first)...");
-        try (var client = new RpcClient(URI.create("ws://localhost:8080/ws"), name, new RpcClient.Options()).connect()) {
+        System.out.println("Connecting to wss://localhost:8080 (start the server first)...");
+        // Trusts the certificate of the samples. Every other link setting comes from the server when it connects.
+        var options = new RpcClient.Options().ssl(SampleCertificate.context());
+        try (var client = new RpcClient(URI.create("wss://localhost:8080/ws"), name, options).connect()) {
             // A channel to the server's DemoService. Messages the server sends on it go to onMessage.
             DemoServiceProxy demo = DemoServiceProxy.open(client);
             demo.onMessage(message -> System.out.println("[" + message.user() + "] " + message.text()));

@@ -10,6 +10,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- The certificate of all samples. -->
+    <Compile Include="..\..\SampleCertificate.cs" Link="SampleCertificate.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- The desk's one configuration file. -->
     <None Include="..\TradingDesk.json" Link="tradingdesk.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

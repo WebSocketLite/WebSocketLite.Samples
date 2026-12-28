@@ -6,13 +6,19 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using WebSocketLite;
+using WebSocketLite.Examples;
 using WebSocketLite.Shared;
 using WebSocketLite.Examples.GettingStarted.Server;
 
-// The settings: appsettings.json ("Rpc" for WebSocketLite, "Logging" for the console log).
+// The settings: appsettings.json ("Rpc" for WebSocketLite, "Logging" for the console log), and the certificate of the samples.
 IConfiguration configuration = new ConfigurationBuilder()
     .SetBasePath(AppContext.BaseDirectory)
     .AddJsonFile("appsettings.json", optional: false)
+    .AddInMemoryCollection(new Dictionary<string, string?>
+    {
+        ["Rpc:Endpoints:server:CertificatePath"] = SampleCertificate.Get(),
+        ["Rpc:Endpoints:server:CertificatePassword"] = SampleCertificate.Password
+    })
     .Build();
 
 ServiceProvider provider = new ServiceCollection()
@@ -31,6 +37,6 @@ RpcContracts.Register(provider.GetRpcConfiguration());
 
 var host = provider.GetRpcServerHost("server");
 await host.StartAsync();
-Console.WriteLine("Listening on ws://localhost:8080. Press Enter to stop.");
+Console.WriteLine("Listening on wss://localhost:8080. Press Enter to stop.");
 Console.ReadLine();
 await host.StopAsync();

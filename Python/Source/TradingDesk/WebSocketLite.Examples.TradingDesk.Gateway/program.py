@@ -7,6 +7,7 @@ Orders go to the durable queue, reports come from the journal, and prices reach 
 ("@marketdata") that nothing here reads.
 """
 import page
+import sample_certificate
 from backend import Backend
 from desk_service import DeskService
 from floor import Floor, FloorService
@@ -17,19 +18,20 @@ from websocketlite.examples.tradingdesk.shared import infrastructure as desk
 async def main(stop):
     """Runs until Ctrl+C."""
     # client_networks: the apps, which are no agents, may open channels to the members of "market". Direct links off: the gateway has
-    # links to the hub, the orders node and the db node, and dials nobody else.
-    mesh = desk.agent("gateway", "gateway", True, client_networks=["market"], direct_links=False,
+    # links to the hub, the orders node and the db node, and dials nobody else. Nothing advertised: nobody dials it but the apps.
+    mesh = desk.agent("gateway", "gateway", True, client_networks=["market"], direct_links=False, advertise=[],
                       seeds=[desk.uri(desk.HUB), desk.uri(desk.ORDERS), desk.uri(desk.DB)])
-    # The links of the apps are encrypted by WebSocketLite itself, so the page needs no certificate. Anything real is served over
-    # HTTPS and wss instead: the ssl of start.
+    # The page over HTTPS and the links of the apps over wss, with the certificate of the samples. TLS covers the links, so
+    # WebSocketLite skips its own link encryption there (RequireEncryption methods are encrypted on top).
+    tls = sample_certificate.server_context()
     server = RpcServer("gateway", [DeskService, FloorService], encryption="auto", **desk.options(mesh))
     floor = Floor(server)
     FloorService.floor = DeskService.floor = floor
     DeskService.backend = Backend(server.mesh)
     desk.watch(server.mesh)
-    await server.start("localhost", desk.APPS)
+    await server.start("localhost", desk.APPS, ssl=tls)
     async with server:
-        page.start(desk.PAGE, desk.APPS)
+        page.start(desk.PAGE, desk.APPS, sample_certificate.server_context())
         print(f"gateway on {desk.GATEWAY_URL}: open it in up to three browser windows and sign in with different names (alice / alice-demo).")
         await stop.wait()
 
