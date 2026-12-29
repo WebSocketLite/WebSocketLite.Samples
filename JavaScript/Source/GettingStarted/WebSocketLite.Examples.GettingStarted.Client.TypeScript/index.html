@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--
+    Copyright (c) 2026 Kirill Prokopenko (websocketlite@outlook.com).
+    Sample code under the MIT License: use, copy and change it freely, in any project.
+    The WebSocketLite packages it uses have their own license. See LICENSE.txt.
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebSocketLite getting started</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="app.css" />
+    <!-- Where the browser finds the package. A bundler finds it in node_modules, and needs no such map. -->
+    <script type="importmap">
+        { "imports": { "websocketlite": "../../../Binaries/websocketlite/websocketlite.js" } }
+    </script>
+    <script type="module" src="out/WebSocketLite.Examples.GettingStarted.Client.TypeScript/program.js"></script>
+</head>
+<body>
+    <h1>WebSocketLite getting started (TypeScript)</h1>
+    <form id="login">
+        <input type="text" id="name" placeholder="Name" value="browser" autocomplete="username" />
+        <input type="password" id="password" placeholder="Password (demo)" value="demo" autocomplete="current-password" />
+        <button>Sign in</button>
+    </form>
+    <div id="desk" hidden>
+        <form id="chat">
+            <div class="messages" id="messages"></div>
+            <input type="text" id="text" placeholder="Message" />
+            <button>Send</button>
+        </form>
+        <form id="sum">
+            <input type="number" id="a" value="1" /> + <input type="number" id="b" value="2" /> + <input type="number" id="c" value="3" />
+            <button>Sum</button>
+        </form>
+        <form id="price">
+            <input type="text" id="symbol" value="MSFT" />
+            <button>GetPrice</button>
+        </form>
+        <form id="case">
+            <input type="text" id="both" value="Hello WebSocketLite" />
+            <button>GetUpperLowerCase</button>
+        </form>
+        <section>
+            <input type="file" id="file" />
+        </section>
+    </div>
+    <div id="result"></div>
+</body>
+</html>

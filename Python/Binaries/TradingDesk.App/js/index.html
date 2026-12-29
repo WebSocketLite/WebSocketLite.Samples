@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!--
+    Copyright (c) 2026 Kirill Prokopenko (websocketlite@outlook.com).
+    Sample code under the MIT License: use, copy and change it freely, in any project.
+    The WebSocketLite packages it uses have their own license. See LICENSE.txt.
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebSocketLite trading desk</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../css/desk.css" />
+    <!-- Where the browser finds the package and the generated contract, relative to this page. The build copies the package there
+         (Directory.Build.targets). A bundler finds the package in node_modules, and needs no such map. -->
+    <script type="importmap">
+        {
+            "imports": {
+                "websocketlite": "../Binaries/websocketlite/websocketlite.js",
+                "contract": "../WebSocketLite.Examples.TradingDesk.Shared/websocketlite.examples.tradingdesk.shared.contracts.js",
+                "models": "../WebSocketLite.Examples.TradingDesk.Shared/websocketlite.examples.tradingdesk.shared.models.js"
+            }
+        }
+    </script>
+    <script type="module" src="program.js"></script>
+</head>
+<body>
+    <div id="app">Loading...</div>
+</body>
+</html>

@@ -20,7 +20,7 @@ namespace WebSocketLite.Examples.TradingDesk.Shared.Contracts
         Instrument[] Instruments();
 
         /// <summary>A firm price for a size (a plain call).</summary>
-        PriceQuote Quote(string symbol, Side side, [StringFormatterN0] long quantity);
+        PriceQuote Quote(string symbol, Side side, [StringFormatterN0, RpcTypeMapping(JsType.Number)] long quantity);
 
         /// <summary>Live prices of <paramref name="symbols"/> until the caller stops reading (a server stream).</summary>
         IAsyncEnumerable<PriceTick> Ticks([StringFormatterItemsList(maxItemsCount: 4)] string[] symbols);

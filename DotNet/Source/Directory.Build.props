@@ -11,7 +11,7 @@
     <Nullable>enable</Nullable>
 
     <!-- The version of the WebSocketLite packages every sample references. -->
-    <WebSocketLiteVersion>22.3.1</WebSocketLiteVersion>
+    <WebSocketLiteVersion>22.4.0</WebSocketLiteVersion>
 
     <SamplesBinaries>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', 'Binaries'))</SamplesBinaries>
     <RestoreSources>$(SamplesBinaries)</RestoreSources>

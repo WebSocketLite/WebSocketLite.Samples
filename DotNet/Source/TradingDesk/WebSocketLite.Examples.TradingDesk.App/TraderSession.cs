@@ -170,11 +170,8 @@ namespace WebSocketLite.Examples.TradingDesk.App
         public async Task SignOutAsync(string? reason)
         {
             EndedBecause = reason;
-            SignIn = null;
-            _opening = null;
             if (Floor is { } floor)
             {
-                Floor = null;
                 try
                 {
                     await floor.LeaveAsync();
@@ -183,6 +180,22 @@ namespace WebSocketLite.Examples.TradingDesk.App
                 {
                     // The others see a lost link instead.
                 }
+            }
+            await SuspendAsync();
+            await _js.InvokeVoidAsync("sessionStorage.removeItem", StorageKey);
+        }
+
+        /// <summary>
+        /// Closes the link but keeps the sign-in in the browser, for the JavaScript version of the app or the next load of this one
+        /// (<see cref="ResumeAsync"/>).
+        /// </summary>
+        public async Task SuspendAsync()
+        {
+            SignIn = null;
+            _opening = null;
+            if (Floor is { } floor)
+            {
+                Floor = null;
                 floor.Dispose();
             }
             if (Client is { } client)
@@ -192,7 +205,6 @@ namespace WebSocketLite.Examples.TradingDesk.App
                 client.Reconnected -= OnReconnectedAsync;
                 await client.DisposeAsync();
             }
-            await _js.InvokeVoidAsync("sessionStorage.removeItem", StorageKey);
         }
 
         /// <summary>Connects to the gateway with endpoint Name = <paramref name="account"/>, hosting the whisper service.</summary>

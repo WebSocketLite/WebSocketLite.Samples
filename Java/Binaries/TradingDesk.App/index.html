@@ -9,6 +9,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>WebSocketLite trading desk</title>
+    <link rel="icon" href="data:," />
     <base href="/" />
     <link rel="stylesheet" href="css/desk.css" />
 </head>
@@ -18,6 +19,10 @@
     <script>
         // Keeps the floor chat scrolled to its newest line.
         window.deskChat = { scrollToEnd: e => { if (e) { e.scrollTop = e.scrollHeight; } } };
+    </script>
+    <script>
+        // Kept by the browser for the button Back: its link is closed, so it starts again.
+        addEventListener("pageshow", e => { if (e.persisted) { location.reload(); } });
     </script>
     <script src="_framework/blazor.webassembly.js"></script>
 </body>

@@ -4,6 +4,7 @@
 
 body { font-family: system-ui, sans-serif; margin: 24px; max-width: 760px; color: #222; }
 h1 { font-size: 20px; }
+nav > * { margin-right: 10px; }
 section { margin: 14px 0; }
 input[type=text], input[type=password], input[type=number] { padding: 4px 6px; margin-right: 6px; }
 input[type=number] { width: 70px; }

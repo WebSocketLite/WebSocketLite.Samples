@@ -5,6 +5,7 @@
 using System.Globalization;
 using LitePack;
 using MemoryPack;
+using WebSocketLite.Shared;
 
 namespace WebSocketLite.Examples.TradingDesk.Shared.Models
 {
@@ -51,6 +52,7 @@ namespace WebSocketLite.Examples.TradingDesk.Shared.Models
         public decimal Ask { get; set; }
 
         /// <summary>The market data node's tick counter (gaps show dropped or coalesced ticks).</summary>
+        [RpcTypeMapping(JsType.Number)]
         public long Seq { get; set; }
 
         /// <summary>For logs: symbol, bid / ask and the market data move number.</summary>

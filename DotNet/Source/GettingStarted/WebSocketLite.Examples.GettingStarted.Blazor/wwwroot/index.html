@@ -9,11 +9,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>WebSocketLite getting started</title>
+    <link rel="icon" href="data:," />
     <base href="/" />
     <link rel="stylesheet" href="css/app.css" />
 </head>
 <body>
     <div id="app">Loading...</div>
+    <script>
+        // Kept by the browser for the button Back: its link is closed, so it starts again.
+        addEventListener("pageshow", e => { if (e.persisted) { location.reload(); } });
+    </script>
     <script src="_framework/blazor.webassembly.js"></script>
 </body>
 </html>

@@ -29,4 +29,22 @@
       <AppHostPackVersion Condition="'%(TargetFramework)' == 'net10.0' and !Exists('$(SamplesPacks)/Microsoft.NETCore.App.Host.win-x64/%(AppHostPackVersion)')">$(SamplesPackVersion)</AppHostPackVersion>
     </KnownAppHostPack>
   </ItemGroup>
+
+  <!--
+    A Blazor app with JavaScriptPage has its page in plain JavaScript too, in wwwroot/js. That page takes the package websocketlite
+    from wwwroot/Binaries, where each build copies it from JavaScript/Binaries; git ignores the copy.
+  -->
+  <PropertyGroup Condition="'$(JavaScriptPage)' == 'true'">
+    <JavaScriptPackage>$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)', '..', '..', 'JavaScript', 'Binaries', 'websocketlite', 'websocketlite.js'))</JavaScriptPackage>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(JavaScriptPage)' == 'true'">
+    <!-- What an earlier build copied: the target below adds it. -->
+    <Content Remove="wwwroot/Binaries/**" />
+  </ItemGroup>
+  <Target Name="AddJavaScriptPackage" BeforeTargets="AssignTargetPaths;ResolveProjectStaticWebAssets" Condition="'$(JavaScriptPage)' == 'true'">
+    <Copy SourceFiles="$(JavaScriptPackage)" DestinationFolder="wwwroot/Binaries/websocketlite" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <Content Include="wwwroot/Binaries/websocketlite/websocketlite.js" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
 </Project>

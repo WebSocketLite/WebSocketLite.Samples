@@ -10,8 +10,11 @@
 @implements IAsyncDisposable
 @inject IConfiguration Configuration
 @inject ILoggerFactory LoggerFactory
+@inject NavigationManager Navigation
 
-<h1>WebSocketLite getting started</h1>
+<h1>WebSocketLite getting started (Blazor)</h1>
+@* The same page in plain JavaScript, from the same server. *@
+<nav><b>Blazor</b> <a id="switch" href="js/index.html" @onclick="SwitchAsync" @onclick:preventDefault="true">JavaScript</a></nav>
 
 @if (_demo is null)
 {
@@ -83,7 +86,18 @@ else
             RpcOptions options = RpcConfiguration.Load(Configuration, "server");
             options.Name = _name;
             var client = new RpcClient(options, null, LoggerFactory);
-            await client.ConnectAsync(ConnectionMode.Wait);
+            try
+            {
+                await client.ConnectAsync();
+            }
+            catch (Exception ex) when (ex is not RpcConnectionRejectedException)
+            {
+                await client.DisposeAsync();
+                // The browser does not tell a page why: it only writes it to its console.
+                string server = $"{options.Dial[0].Host}:{options.Dial[0].Port}";
+                throw new InvalidOperationException($"There is no connection to wss://{server}. Open https://{server} in another tab: if the browser warns of the certificate, "
+                    + "trust it as the README says (The certificate) and restart the browser; if nothing answers there, start a server.", ex);
+            }
             DemoServiceProxy demo = await client.GetProxyAsync<DemoServiceProxy>();
             // The server's group send arrives here; the link loop raises it, so the page re-renders through InvokeAsync.
             demo.MessageReceived += e => InvokeAsync(() =>
@@ -171,6 +185,13 @@ else
             _result = ex.Message;
             _failed = true;
         }
+    }
+
+    /// <summary>Closes the link and goes to the JavaScript version.</summary>
+    private async Task SwitchAsync()
+    {
+        await DisposeAsync();
+        Navigation.NavigateTo("js/index.html", forceLoad: true);
     }
 
     /// <summary>Closes the channel and the link.</summary>

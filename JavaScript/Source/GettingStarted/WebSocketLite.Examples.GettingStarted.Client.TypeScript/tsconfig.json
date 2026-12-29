@@ -1,0 +1,10 @@
+{
+    // tsc -p . writes the page's modules to out.
+    "compilerOptions": {
+        "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler", "lib": ["ES2022", "ESNext.Disposable", "DOM", "DOM.Iterable", "DOM.AsyncIterable"], "types": [],
+        "strict": true, "outDir": "out", "rootDir": "..",
+        // Where the compiler finds the package; with npm it is in node_modules, and this line goes.
+        "paths": { "websocketlite": ["../../../Binaries/websocketlite/index.d.ts"] }
+    },
+    "files": ["program.ts"]
+}

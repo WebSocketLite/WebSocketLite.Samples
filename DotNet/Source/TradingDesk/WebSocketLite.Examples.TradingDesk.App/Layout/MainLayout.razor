@@ -27,6 +27,7 @@ else
             </nav>
             <a class="arch-link" href="architecture.svg" @onclick="() => _architecture = true" @onclick:preventDefault="true">Architecture</a>
             <a class="arch-link" href="" @onclick="() => _features = true" @onclick:preventDefault="true">Features</a>
+            <a class="arch-link" id="switch" href="@Script" @onclick="SwitchAsync" @onclick:preventDefault="true" title="The same app in JavaScript; you stay signed in">JavaScript version</a>
             <span class="muted">@floor.Status</span>
             <button class="signout" @onclick="SignOutAsync">Sign out</button>
         </div>
@@ -57,6 +58,11 @@ else
     private bool _architecture;
     /// <summary>Whether the features pop-up shows.</summary>
     private bool _features;
+    /// <summary>
+    /// The page of the JavaScript app (the folder JavaScript of the samples, served as /js/) that shows what this one shows. It takes
+    /// the sign-in over from sessionStorage.
+    /// </summary>
+    private string Script => Navigation.ToBaseRelativePath(Navigation.Uri).StartsWith("account", StringComparison.Ordinal) ? "js/index.html#account" : "js/index.html#";
     /// <summary>The floor this layout listens to.</summary>
     private TraderFloor? _floor;
 
@@ -82,6 +88,18 @@ else
         Detach();
         await Session.SignOutAsync(null);
         Navigation.NavigateTo("login");
+    }
+
+    /// <summary>
+    /// Goes to the JavaScript version. The link is closed first: the browser may keep this page as it is for the button Back, and
+    /// the gateway would take the trader for signed in twice until it misses the link.
+    /// </summary>
+    private async Task SwitchAsync()
+    {
+        string script = Script;
+        Detach();
+        await Session.SuspendAsync();
+        Navigation.NavigateTo(script, forceLoad: true);
     }
 
     /// <summary>Renders again when the floor changed.</summary>

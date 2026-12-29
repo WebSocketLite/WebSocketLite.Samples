@@ -1,0 +1,64 @@
+WebSocketLite License
+
+Copyright (c) 2026 Kirill Prokopenko (websocketlite@outlook.com). All rights reserved.
+
+This software, including the WebSocketLite libraries, packages, source generator, tools, examples, documentation and
+any related files (the "Software"), is proprietary and confidential. It is licensed, not sold.
+
+1. Permitted uses. Subject to the terms of this license, you may install, reference and run the unmodified
+   Software and make the copies necessary for the following uses without charge or prior approval.
+
+   a) Personal and educational use. You may use the Software for your own personal projects and for teaching,
+      learning and coursework. These permissions do not cover commercial use or use in an independent open-source
+      project.
+
+   b) Commercial evaluation. You or your organization may evaluate the Software in development and test
+      environments for 60 days from first use for commercial evaluation. You may build and test prototypes
+      to assess the Software. This permission does not cover production use, serving customers or end users,
+      or distributing the Software or prototypes. The evaluation period applies once per individual or
+      organization. At the end of the period, you must stop commercial evaluation unless you have obtained
+      a separate signed license.
+
+   These permissions are non-exclusive and non-transferable.
+
+2. Uses requiring a separate license. Any use outside section 1 requires a written license signed by the
+   copyright holder before that use begins. The signed license specifies the permitted uses and duration.
+
+   a) Independent open-source projects. Free licenses are available upon request. Email websocketlite@outlook.com
+      to request a license for your project. You must receive a signed license before using the Software in
+      the project, even if the project is personal or educational.
+   b) Commercial use. A commercial license is required for commercial production use, commercial evaluation
+      beyond 60 days and any other commercial use outside section 1(b).
+   c) Redistribution. Redistributing the Software, including as part of an application or library, requires
+      express permission in a signed license, even if you distribute it free of charge.
+
+   Restrictions. Except as expressly permitted by section 1 or a signed license agreement, you may not
+   a) use the Software for any other purpose,
+   b) copy, redistribute, republish, mirror, rent, lease, lend or make the Software available to any third party,
+      including as part of another package, library, framework, application or service, or in a public repository,
+   c) modify, translate or create derivative works of the Software,
+   d) decompile, disassemble or reverse engineer the Software, or attempt to derive its source code, except to the
+      extent applicable law expressly permits this notwithstanding this restriction, or
+   e) remove, alter or obscure any copyright, license or proprietary notice in the Software.
+
+3. Ownership. The Software and all copies, modifications and intellectual property rights in it remain the exclusive
+   property of the copyright holder. All rights not expressly granted in this file or in a signed license agreement
+   are reserved.
+
+4. Termination. Any license granted terminates automatically if you breach its terms or this file. On termination you
+   must stop using the Software and destroy all copies in your possession or control.
+
+5. Third-party components. The Software references third-party packages (MemoryPack, MessagePack,
+   SerializerFoundation, ZstdSharp.Port, NaCl.Core, Chaos.NaCl, Microsoft.Extensions and
+   Microsoft.AspNetCore.Components), which are distributed under their own licenses, listed with their notices in
+   THIRD-PARTY-NOTICES.txt. This license does not cover them and does not restrict rights those licenses grant.
+
+6. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+   LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT, except as a
+   signed license agreement expressly provides.
+
+7. Limitation of liability. TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE
+   FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+   CONNECTION WITH THE SOFTWARE OR ITS USE, except as a signed license agreement expressly provides.
+
+Licensing enquiries: Kirill Prokopenko (websocketlite@outlook.com)

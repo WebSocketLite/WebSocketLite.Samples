@@ -4,6 +4,7 @@
 
 using LitePack;
 using MemoryPack;
+using WebSocketLite.Shared;
 
 namespace WebSocketLite.Examples.TradingDesk.Shared.Models
 {
@@ -56,6 +57,7 @@ namespace WebSocketLite.Examples.TradingDesk.Shared.Models
         public string DisplayName { get; set; } = string.Empty;
 
         /// <summary>The trader's previous login (UTC), or null on the first.</summary>
+        [RpcTypeMapping(JsType.DateTime)]
         public DateTime? PreviousLoginUtc { get; set; }
 
         /// <summary>For logs: account, call sign and the token's length (never the token).</summary>

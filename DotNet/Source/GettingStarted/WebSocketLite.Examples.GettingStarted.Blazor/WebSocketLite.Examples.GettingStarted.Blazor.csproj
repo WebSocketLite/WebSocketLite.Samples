@@ -4,6 +4,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <!-- No precompressed copies in builds (publish still makes them): an incremental build can keep a stale dotnet.js.gz. -->
     <DisableBuildCompression>true</DisableBuildCompression>
+    <!-- wwwroot/js has the same page in plain JavaScript, served as /js/index.html. Its package comes from JavaScript/Binaries (Directory.Build.targets). -->
+    <JavaScriptPage>true</JavaScriptPage>
   </PropertyGroup>
 
   <ItemGroup>

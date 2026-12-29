@@ -5,6 +5,7 @@
 using System.Globalization;
 using LitePack;
 using MemoryPack;
+using WebSocketLite.Shared;
 
 namespace WebSocketLite.Examples.TradingDesk.Shared.Models
 {
@@ -18,6 +19,7 @@ namespace WebSocketLite.Examples.TradingDesk.Shared.Models
     public sealed partial class NewOrder
     {
         /// <summary>The client's order id, unique per account (FIX ClOrdID). Its executions are journaled once each (by order id and leg), even when a worker crashes after a fill and the order is delivered again.</summary>
+        [RpcTypeMapping(JsType.Number)]
         public long ClOrdId { get; set; }
 
         /// <summary>The symbol.</summary>
@@ -27,6 +29,7 @@ namespace WebSocketLite.Examples.TradingDesk.Shared.Models
         public Side Side { get; set; }
 
         /// <summary>How many.</summary>
+        [RpcTypeMapping(JsType.Number)]
         public long Quantity { get; set; }
 
         /// <summary>For logs: order id, side, quantity and symbol.</summary>
@@ -42,6 +45,7 @@ namespace WebSocketLite.Examples.TradingDesk.Shared.Models
     public sealed partial class OrderAck
     {
         /// <summary>The order's client id.</summary>
+        [RpcTypeMapping(JsType.Number)]
         public long ClOrdId { get; set; }
 
         /// <summary>When the queue confirmed it.</summary>
@@ -63,6 +67,7 @@ namespace WebSocketLite.Examples.TradingDesk.Shared.Models
         public string Account { get; set; } = string.Empty;
 
         /// <summary>The client's order id.</summary>
+        [RpcTypeMapping(JsType.Number)]
         public long ClOrdId { get; set; }
 
         /// <summary>The symbol.</summary>
@@ -72,6 +77,7 @@ namespace WebSocketLite.Examples.TradingDesk.Shared.Models
         public Side Side { get; set; }
 
         /// <summary>How many.</summary>
+        [RpcTypeMapping(JsType.Number)]
         public long Quantity { get; set; }
 
         /// <summary>When the gateway took it.</summary>

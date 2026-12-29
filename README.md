@@ -1,22 +1,31 @@
 # WebSocketLite samples
 
-Runnable samples for [WebSocketLite](https://github.com/WebSocketLite/WebSocketLite), a high-performance RPC framework over WebSockets for .NET, Java and Python. The guide and the SDK reference are at https://websocketlite.github.io/WebSocketLite/.
+> [!IMPORTANT]
+> **Do this once, or the browser pages and the .NET clients cannot connect** (`WebSocket connection to 'wss://localhost:8080/ws' failed`).
+> **Start any server of the samples, which makes the certificate, then run this in the folder of this repository:**
+>
+> **`certutil -user -addstore Root Certificate\localhost.pem`**
+>
+> **Say yes when Windows asks, and restart the browser.** On macOS and Linux, and how to undo it: [The certificate](#the-certificate).
 
-The same two samples in three languages. Every library they use is in the repository, so nothing is downloaded when you build or run them.
+Runnable samples for [WebSocketLite](https://github.com/WebSocketLite/WebSocketLite), a high-performance RPC framework over WebSockets for .NET, Java and Python, with clients for the browser in Blazor, JavaScript and TypeScript. The guide and the SDK reference are at https://websocketlite.github.io/WebSocketLite/.
+
+The same two samples in three languages. The browser page of each is there twice, as a Blazor app and, in the `wwwroot/js` of that app, in plain JavaScript and CSS without a build; a link in the page changes between the two. The first one is there in TypeScript too, in `JavaScript/Source`. Every library they use is in the repository, so nothing is downloaded when you build or run them.
 
 ```
-DotNet\  Binaries\  the NuGet packages        Source\  WebSocketLite.Samples.sln
-Java\    Binaries\  the jars                  Source\  Build.java
-Python\  Binaries\  the wheels                Source\  install.py
+DotNet\      Binaries\  the NuGet packages        Source\  WebSocketLite.Samples.sln
+Java\        Binaries\  the jars                  Source\  Build.java
+Python\      Binaries\  the wheels                Source\  install.py
+JavaScript\  Binaries\  the npm package, unpacked  Source\  serve.js
 Certificate\  the certificate of all samples, made on your machine
 ```
 
 | Sample | Shows |
 |---|---|
-| GettingStarted | The smallest thing to run: one service `IDemoService` (Authenticate, SendMessage with the server's Message to every client, GetUpperLowerCase, GetPrice, Sum and a Blob Upload), a console server and a console client; .NET also has a Blazor client |
+| GettingStarted | The smallest thing to run: one service `IDemoService` (Authenticate, SendMessage with the server's Message to every client, GetUpperLowerCase, GetPrice, Sum and a Blob Upload), a console server and a console client; the browser page, in Blazor and in JavaScript, is a client for any of the servers |
 | TradingDesk | Everything in one app: up to three traders in the browser behind a gateway, a hub, an orders node, a db node (SQLite: trader accounts and every execution), a market data node and three dealing desks (execution workers, one process starts all three) on a mesh. A login page (passwords hashed in the db, checked by the gateway, the token kept per tab), a floor chat docked on every page with pop-ups when traders sign in or out, calls (quotes), a server stream (prices), durable queues (orders: competing workers, retries, dead letters, TTL), FIX-style execution reports journaled per account and replayed from the last one seen after any restart, mesh groups (the tape, presence, chat, notices per user), peer to peer between apps (`@gateway/<name>` child agents), `RequireEncryption` and `RequireCompression` per method |
 
-The projects have the same names in all three: `WebSocketLite.Examples.<Sample>.<Project>`. The contracts are C# interfaces in the .NET `Shared` projects; the `Shared` folders of Java and Python are generated from them. So the languages mix: a Java client talks to the .NET GettingStarted server, and any node of one trading desk can be replaced by that of another (start it in place of the other, on the same port). All three use the same certificate, ports, protection and compression, so nothing has to be set for it. For that the .NET desk uses the LitePack serializer (`Serializer` in `TradingDesk.json`), which all three have.
+The projects have the same names in all three: `WebSocketLite.Examples.<Sample>.<Project>`. The contracts are C# interfaces in the .NET `Shared` projects; the `Shared` folders of Java, Python, JavaScript and TypeScript are generated from them (for JavaScript next to the page, in `wwwroot`). So the languages mix: a Java client talks to the .NET GettingStarted server, and any node of one trading desk can be replaced by that of another (start it in place of the other, on the same port). All three use the same certificate, ports, protection and compression, so nothing has to be set for it. For that the .NET desk uses the LitePack serializer (`Serializer` in `TradingDesk.json`), which all three have.
 
 ## What you need
 
@@ -25,12 +34,26 @@ The projects have the same names in all three: `WebSocketLite.Examples.<Sample>.
 | .NET | the .NET 10 or 11 SDK | `dotnet build` in `DotNet/Source`, or Visual Studio. `nuget.config` and `Directory.Build.props` name `DotNet/Binaries` as the only source; `-p:SamplesOnline=true` adds NuGet.org, for instance when your SDK asks for a pack of its own version |
 | Java | a JDK, 21 or later | `java Build.java` in `Java/Source`: a jar per program in `out` |
 | Python | Python 3.11 to 3.14, on Windows or Linux (x64) or macOS (Apple silicon) | `python install.py` in `Python/Source`: an environment `.venv` with the packages |
+| JavaScript | a browser, and any web server: `serve.js` is one for Node 22 or later | Nothing for the JavaScript pages. The TypeScript page: `tsc -p .` in its folder |
 
-The samples are source code to read and change; WebSocketLite itself is in `Binaries` as compiled libraries without its source. The Python package is compiled for each Python version and system above (`websocketlite-22.3.1-cp313-cp313-win_amd64.whl` is the one for Python 3.13 on Windows), and `install.py` takes the right one. The generated contracts in the Java and Python `Shared` folders need only the small contracts package (`websocketlite-contracts`); the programs use the full library, which brings it along.
+The samples are source code to read and change; WebSocketLite itself is in `Binaries` as compiled libraries without its source. The Python package is compiled for each Python version and system above (`websocketlite-22.4.0-cp313-cp313-win_amd64.whl` is the one for Python 3.13 on Windows), and `install.py` takes the right one. The JavaScript package is the same one that npm has: one module, `websocketlite.js`, with its types. It is there unpacked, because a browser loads the file as it is. The generated contracts in the Java and Python `Shared` folders need only the small contracts package (`websocketlite-contracts`); the programs use the full library, which brings it along.
 
-The first .NET build after you change a contract can fail once with WSL001 "Build again": the generator has written the `.g.cs` file next to the contract, and the second build uses it. `dotnet build -p:WriteForeign=true` also writes the contracts for Java and Python, to `obj/foreign` of the `Shared` project.
+The first .NET build after you change a contract can fail once with WSL001 "Build again": the generator has written the `.g.cs` file next to the contract, and the second build uses it. `dotnet build -p:WriteForeign=true` also writes the contracts for Java, Python, JavaScript and TypeScript, to `obj/foreign` of the `Shared` project.
 
 The keys in the samples (PreSharedKey, TokenKey) are samples: generate your own for anything real (32 random bytes as base64).
+
+## In your own project
+
+The samples take the libraries from `Binaries`. A project of your own takes the same ones from where they are published:
+
+| | |
+|---|---|
+| .NET, from [NuGet](https://www.nuget.org/profiles/WebSocketLite) | `dotnet add package WebSocketLite` |
+| Java, from the Maven repository `https://websocketlite.github.io/WebSocketLite/downloads/maven` | `io.github.websocketlite:websocketlite:22.4.0` |
+| Python | `pip install websocketlite==22.4.0 --extra-index-url https://websocketlite.github.io/WebSocketLite/downloads/python/simple/` |
+| JavaScript and TypeScript, from [npm](https://www.npmjs.com/package/websocketlite) | `npm install websocketlite@22.4.0` |
+
+The [download page](https://websocketlite.github.io/WebSocketLite/downloads.html) has every file, and the guide says which package is for what: [.NET](https://websocketlite.github.io/WebSocketLite/readme.html#packages-dotnet), [Java](https://websocketlite.github.io/WebSocketLite/readme.html#packages-java), [Python](https://websocketlite.github.io/WebSocketLite/readme.html#packages-python), [JavaScript](https://websocketlite.github.io/WebSocketLite/readme.html#packages-javascript).
 
 ## The certificate
 
@@ -68,7 +91,15 @@ Python, in `Python/Source` after `python install.py` (`.venv/bin/python` on Linu
 .venv/Scripts/python GettingStarted/WebSocketLite.Examples.GettingStarted.Client/program.py
 ```
 
-Start one server first (it listens on wss://localhost:8080), then any number of clients in any language and browser tabs (http://localhost:5131). Sign in with any name and the password `demo` (`Authenticate` is `RequireEncryption`, so WebSocketLite encrypts it inside TLS too). A line typed in the console, or sent from the page, goes to the server (`SendMessage`), which passes it to every client with one group send (`Message`). In the console client: `/sum 1 2 3`, `/price MSFT`, `/case Hello`, `/upload <file>`; the page has a button for each and a file picker (uploads up to 100 MB, the server's `MaxMessageSize`).
+JavaScript, in `JavaScript/Source`, once a server runs and [its certificate is trusted](#the-certificate):
+
+```powershell
+node serve.js
+```
+
+The Blazor app has the page in plain JavaScript too: the links **Blazor** and **JavaScript** at the top change between them (http://localhost:5131/ and http://localhost:5131/js/index.html). Its code is in `DotNet/Source/GettingStarted/WebSocketLite.Examples.GettingStarted.Blazor/wwwroot`: `js/index.html`, `js/program.js` and, next to `js`, the generated contract. It needs no build, and `serve.js` serves it without .NET: open http://localhost:5132/. The same page in TypeScript is in `JavaScript/Source/GettingStarted/WebSocketLite.Examples.GettingStarted.Client.TypeScript`: compile it there with `tsc -p .`, then open http://localhost:5132/Source/GettingStarted/WebSocketLite.Examples.GettingStarted.Client.TypeScript/.
+
+Start one server first (it listens on wss://localhost:8080), then any number of clients in any language and browser tabs (http://localhost:5131 for Blazor). Sign in with any name and the password `demo` (`Authenticate` is `RequireEncryption`, so WebSocketLite encrypts it inside TLS too). A line typed in the console, or sent from the page, goes to the server (`SendMessage`), which passes it to every client with one group send (`Message`). In the console client: `/sum 1 2 3`, `/price MSFT`, `/case Hello`, `/upload <file>`; the page has a button for each and a file picker (uploads up to 100 MB, the server's `MaxMessageSize`).
 
 ## TradingDesk
 
@@ -82,7 +113,7 @@ Any one of the three. The launcher starts every node in this console in order (h
 
 [Trust the certificate](#the-certificate) once, then open https://localhost:7443 in up to three browser windows and sign in as different traders on the login page: `alice` / `alice-demo`, `bob` / `bob-demo`, `carol` / `carol-demo` (the db node adds them on first start). The full picture, with roles, networks, link types and boundaries, is in [architecture.svg](DotNet/Source/TradingDesk/architecture.svg). The whole topology is in one place: `TradingDesk.json` (.NET), `DeskConfig.java`, `desk_config.py`.
 
-The browser app is the Blazor app of the .NET sample in all three; `Java/Binaries/TradingDesk.App` and `Python/Binaries/TradingDesk.App` have it already built. Every gateway serves it over HTTPS on port 7443 and takes its link over wss on port 7444.
+The browser app is there twice, with the same pages and the same style sheet: the Blazor app of the .NET sample, and one in plain JavaScript and CSS in its folder `wwwroot/js` (`DotNet/Source/TradingDesk/WebSocketLite.Examples.TradingDesk.App/wwwroot/js`: no framework, no build, one module per part). Every gateway serves both, Blazor at https://localhost:7443/ and JavaScript at https://localhost:7443/js/index.html. The link **JavaScript version** or **Blazor version** in the header and on the login page changes between them; the trader stays signed in and on the same page. Two windows can use different ones, and nobody on the floor can tell. `Java/Binaries/TradingDesk.App` and `Python/Binaries/TradingDesk.App` have both already built. Every gateway serves it over HTTPS on port 7443 and takes its link over wss on port 7444.
 
 ```
 browser apps ──TLS──> Gateway (7443, 7444, mesh agent) ──plain──> Hub (9300) <──plain── MarketData (9302), desk1-3

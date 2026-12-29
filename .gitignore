@@ -371,6 +371,9 @@ DotNet/Source/TradingDesk/WebSocketLite.Examples.TradingDesk.Db/data/
 /TradingDesk/
 /GettingStarted/
 
+# The JavaScript package, which each build copies into the Blazor apps for their pages in plain JavaScript
+DotNet/Source/*/*/wwwroot/Binaries/
+
 # The environment Python/Source/install.py makes
 .venv/
 
@@ -378,3 +381,4 @@ DotNet/Source/TradingDesk/WebSocketLite.Examples.TradingDesk.Db/data/
 !/DotNet/Binaries/**
 !/Java/Binaries/**
 !/Python/Binaries/**
+!/JavaScript/Binaries/**

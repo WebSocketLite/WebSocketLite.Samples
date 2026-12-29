@@ -1,0 +1,31 @@
+{
+  "name": "websocketlite",
+  "version": "22.4.0",
+  "description": "WebSocketLite for browsers: typed RPC and streams over WebSockets with servers in .NET, Java and Python.",
+  "type": "module",
+  "main": "./websocketlite.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./websocketlite.js"
+    }
+  },
+  "sideEffects": false,
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "author": "Kirill Prokopenko",
+  "homepage": "https://websocketlite.github.io/WebSocketLite/readme.html#packages-javascript",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WebSocketLite/WebSocketLite.git"
+  },
+  "bugs": "https://github.com/WebSocketLite/WebSocketLite/issues",
+  "keywords": [
+    "rpc",
+    "websocket",
+    "websockets",
+    "streaming",
+    "typescript",
+    "browser"
+  ]
+}

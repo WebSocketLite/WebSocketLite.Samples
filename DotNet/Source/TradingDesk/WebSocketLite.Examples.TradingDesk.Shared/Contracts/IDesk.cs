@@ -32,6 +32,6 @@ namespace WebSocketLite.Examples.TradingDesk.Shared.Contracts
         /// applied after any break: nothing is lost or repeated.
         /// </summary>
         [RpcMethod(RpcMethodFlags.RequireCompression)]
-        IAsyncEnumerable<ExecutionReport> Reports(long afterSeq);
+        IAsyncEnumerable<ExecutionReport> Reports([RpcTypeMapping(JsType.Number)] long afterSeq);
     }
 }

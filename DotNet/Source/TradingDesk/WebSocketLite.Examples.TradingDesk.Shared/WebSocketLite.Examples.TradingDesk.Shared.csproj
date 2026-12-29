@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <!-- dotnet build -p:WriteForeign=true writes the Java and Python sources of the contract (the Java and Python folders have them). -->
+    <!-- dotnet build -p:WriteForeign=true writes the Java, Python, JavaScript and TypeScript sources of the contract (their folders have them). -->
     <WslForeignOutput Condition="'$(WriteForeign)' == 'true'">$(MSBuildProjectDirectory)/obj/foreign</WslForeignOutput>
   </PropertyGroup>
 

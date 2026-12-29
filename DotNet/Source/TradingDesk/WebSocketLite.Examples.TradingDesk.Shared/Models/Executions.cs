@@ -5,6 +5,7 @@
 using System.Globalization;
 using LitePack;
 using MemoryPack;
+using WebSocketLite.Shared;
 
 namespace WebSocketLite.Examples.TradingDesk.Shared.Models
 {
@@ -22,12 +23,14 @@ namespace WebSocketLite.Examples.TradingDesk.Shared.Models
     public sealed partial class ExecutionReport
     {
         /// <summary>The account's sequence number, 1, 2, 3, ... without gaps (0 until the journal assigns it).</summary>
+        [RpcTypeMapping(JsType.Number)]
         public long Seq { get; set; }
 
         /// <summary>The account.</summary>
         public string Account { get; set; } = string.Empty;
 
         /// <summary>The client's order id.</summary>
+        [RpcTypeMapping(JsType.Number)]
         public long ClOrdId { get; set; }
 
         /// <summary>The fill leg (1, 2, ...): with <see cref="ClOrdId"/> the execution id, so a report sent twice is journaled once.</summary>
@@ -43,15 +46,18 @@ namespace WebSocketLite.Examples.TradingDesk.Shared.Models
         public Side Side { get; set; }
 
         /// <summary>The order's quantity.</summary>
+        [RpcTypeMapping(JsType.Number)]
         public long Quantity { get; set; }
 
         /// <summary>Filled by this report.</summary>
+        [RpcTypeMapping(JsType.Number)]
         public long LastQty { get; set; }
 
         /// <summary>The price of this fill.</summary>
         public decimal LastPx { get; set; }
 
         /// <summary>Filled so far, this report included.</summary>
+        [RpcTypeMapping(JsType.Number)]
         public long CumQty { get; set; }
 
         /// <summary>The call sign of the worker that executed it (or "orders" for a rejection).</summary>
@@ -89,6 +95,7 @@ namespace WebSocketLite.Examples.TradingDesk.Shared.Models
         public Side Side { get; set; }
 
         /// <summary>How many.</summary>
+        [RpcTypeMapping(JsType.Number)]
         public long Quantity { get; set; }
 
         /// <summary>At what price.</summary>

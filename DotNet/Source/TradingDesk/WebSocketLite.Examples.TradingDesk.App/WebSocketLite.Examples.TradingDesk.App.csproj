@@ -5,6 +5,8 @@
     <!-- No precompressed copies in builds (publish still makes them). Incremental builds can keep a stale dotnet.js.gz,
          whose boot list names app files of an earlier build: the page then stops with SRI errors and 404s. -->
     <DisableBuildCompression>true</DisableBuildCompression>
+    <!-- wwwroot/js has the same page in plain JavaScript, served as /js/index.html. Its package comes from JavaScript/Binaries (Directory.Build.targets). -->
+    <JavaScriptPage>true</JavaScriptPage>
   </PropertyGroup>
 
   <ItemGroup>
